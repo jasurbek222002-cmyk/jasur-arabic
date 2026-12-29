@@ -1,26 +1,29 @@
-/* Jasur Arabic — Service Worker (oflayn rejim va tez keshlash) */
-const CACHE_VERSION = 'jasur-arabic-v3';
+/* Jasur Arabic — Service Worker v4 (ishonchli yangilanish + tez oflayn kesh) */
+const CACHE_VERSION = 'jasur-arabic-v4';
 const CORE_CACHE = CACHE_VERSION + '-core';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./css/styles.css",
-  "./css/overrides.css",
-  "./css/pwa.css",
-  "./js/nahv-data.js",
-  "./js/config.js",
-  "./js/app.js",
-  "./js/text-mastery.js",
-  "./js/effects.js",
-  "./js/pwa.js",
+  "./manifest.webmanifest?v=4",
+  "./css/styles.css?v=4",
+  "./css/overrides.css?v=4",
+  "./css/pwa.css?v=4",
+  "./css/theme-v4.css?v=4",
+  "./js/nahv-data.js?v=4",
+  "./js/config.js?v=4",
+  "./js/app.js?v=4",
+  "./js/text-mastery.js?v=4",
+  "./js/effects.js?v=4",
+  "./js/pwa.js?v=4",
+  "./icons/icon-192.png?v=4",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-64.png",
+  "./icons/apple-touch-icon.png?v=4",
+  "./icons/favicon-64.png?v=4",
+  "./assets/images/splash-bg.webp",
   "./assets/images/entry-bg.webp",
   "./assets/images/home-scene.webp",
   "./assets/images/img-03.webp",
@@ -54,10 +57,16 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CORE_CACHE)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CORE_CACHE).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          cache.add(new Request(asset, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    )
   );
+  // Eslatma: skipWaiting() bu yerda avtomatik chaqirilmaydi —
+  // foydalanuvchi "Yangilash" tugmasini bosganda xavfsiz yangilanadi.
 });
 
 self.addEventListener('activate', (event) => {
@@ -75,8 +84,13 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  } else if (event.data.type === 'CLEAR_CACHES') {
+    event.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
   }
 });
 
@@ -87,15 +101,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   // Videolarni (Range header bilan) to'g'ridan-to'g'ri tarmoqdan oqimli uzatish
-  // (Brauzer HTTP keshi ularni o'zi saqlaydi, Range xatolari bo'lmaydi)
   if (req.headers.has('range') || url.pathname.endsWith('.mp4')) {
+    return;
+  }
+
+  // version.json va assetlinks.json: hech qachon keshlanmaydi
+  if (url.origin === self.location.origin && (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/assetlinks.json'))) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
   // Navigation (HTML sahifa): network-first, oflaynda keshdagi index.html
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -108,7 +127,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // O'z saytimiz fayllari: cache-first, bo'lmasa tarmoqdan olib keshlash
+  // Same-origin CSS / JS / manifest: network-first (yangiliklar tez yetib borishi uchun)
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.webmanifest'))
+  ) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CORE_CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: false }).then((r) => r || caches.match(req, { ignoreSearch: true })))
+    );
+    return;
+  }
+
+  // Rasmlar va ikonkalar: cache-first, bo'lmasa tarmoqdan olib keshlash
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -125,7 +163,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Google Fonts: stale-while-revalidate (internet bo'lmasa ham shrift ishlayveradi)
+  // Google Fonts: stale-while-revalidate
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then((cache) =>

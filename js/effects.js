@@ -23,7 +23,7 @@
     const next=dark?'Yorug‘ rejimga o‘tish':'Tungi rejimga o‘tish';
     btn.setAttribute('aria-label',next);btn.title=next;
     const mc=document.querySelector('meta[name="theme-color"]');
-    if(mc)mc.setAttribute('content',dark?'#0c1627':'#111D3B');
+    if(mc)mc.setAttribute('content',dark?'#081326':'#0B1A36');
   };
   apply(saved==='dark'?'dark':'light');
   btn.addEventListener('click',()=>{

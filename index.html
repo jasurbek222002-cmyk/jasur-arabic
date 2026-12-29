@@ -5,57 +5,85 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Jasur Arabic — Arab tili ta’lim platformasi</title>
   <meta name="description" content="Arab tili ta’lim platformasi: Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — o‘zbek tilida.">
-  <meta name="theme-color" content="#111D3B">
+  <meta name="theme-color" content="#0B1A36">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Jasur Arabic">
+  <link rel="canonical" href="https://jasurbek222002-cmyk.github.io/jasur-arabic/">
 
   <!-- Telegram / WhatsApp / ijtimoiy tarmoqlarda chiroyli karta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jasur Arabic — Arab tili ta’lim platformasi">
   <meta property="og:description" content="Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — tez, qulay va bepul ta’lim platformasi.">
-  <meta property="og:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=2">
+  <meta property="og:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=4">
   <meta property="og:url" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Ikonkalar va PWA manifest -->
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=4">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=4">
 
   <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Stillar (asl tartibda) -->
-  <link rel="stylesheet" href="./css/styles.css">
-  <link rel="stylesheet" href="./css/overrides.css">
-  <link rel="stylesheet" href="./css/pwa.css">
+  <!-- Stillar (asl tartibda + v4 yagona dizayn va tungi rejim tuzatishlari) -->
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/overrides.css?v=4">
+  <link rel="stylesheet" href="./css/pwa.css?v=4">
+  <link rel="stylesheet" href="./css/theme-v4.css?v=4">
 </head>
 <body>
-  <main>
-    <header>
-      <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Jasur Arabic logotipi">
-        <rect width="48" height="48" rx="15" fill="#111D3B"/>
-        <path d="M9 17h30M9 31h30" stroke="#D7B779" stroke-width="1" opacity=".75"/>
-        <text x="24" y="31" text-anchor="middle" fill="#F3D9A5" font-size="30" font-family="Amiri,serif" font-weight="700">ج</text>
-      </svg>
-      <div>
-        <b>Jasur Arabic</b>
-        <small>Arab tilini o‘rganishning yangi bosqichi</small>
+  <!-- Ochilish ekrani (Splash screen) -->
+  <div id="ja-splash" class="ja-splash" aria-hidden="true">
+    <div class="ja-splash-bg"></div>
+    <div class="ja-splash-overlay"></div>
+    <div class="ja-splash-inner">
+      <div class="ja-splash-emblem">
+        <img src="./icons/icon-192.png?v=4" alt="" width="144" height="144">
       </div>
-      <button class="ja-header-install" id="ja-header-install" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📲 O‘rnatish</button>
-      <button class="ja-theme-toggle" id="ja-theme-toggle" type="button" aria-label="Tungi rejimga o‘tish" title="Tungi rejimga o‘tish">
-        <span class="ja-theme-icon" aria-hidden="true">☾</span>
-        <span class="ja-theme-label">Tungi rejim</span>
+      <div class="ja-splash-title">Jasur Arabic</div>
+      <div class="ja-splash-divider"><span></span><i></i><span></span></div>
+      <div class="ja-splash-sub">Arab tilini o‘rganishning yangi bosqichi.</div>
+    </div>
+    <div class="ja-splash-loader"><span class="ja-splash-bar"></span></div>
+  </div>
+
+  <main>
+    <header class="ja-header">
+      <button type="button" class="ja-brand" onclick="home()" aria-label="Jasur Arabic bosh sahifa">
+        <span class="ja-brand-icon">
+          <img src="./icons/icon-192.png?v=4" alt="Jasur Arabic" width="44" height="44">
+        </span>
+        <span class="ja-brand-copy">
+          <b>Jasur Arabic</b>
+          <small>ILM, TIL, TARAQQIYOT</small>
+        </span>
       </button>
-      <a class="tg" id="tg" href="https://t.me/jasur_arabic" target="_blank" rel="noopener">✈ Telegram kanal</a>
+      <div class="ja-header-actions">
+        <button class="ja-update-btn" id="ja-update-btn" type="button" aria-label="Ilovani yangilash" title="Yangilanishlarni tekshirish">
+          <svg class="ja-update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span class="ja-update-dot" aria-hidden="true"></span>
+        </button>
+        <button class="ja-header-install" id="ja-header-install" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📲 O‘rnatish</button>
+        <button class="ja-theme-toggle" id="ja-theme-toggle" type="button" aria-label="Tungi rejimga o‘tish" title="Tungi rejimga o‘tish">
+          <span class="ja-theme-icon" aria-hidden="true">☾</span>
+          <span class="ja-theme-label">Tungi rejim</span>
+        </button>
+        <a class="tg" id="tg" href="https://t.me/jasur_arabic" target="_blank" rel="noopener">→ Telegram kanal</a>
+      </div>
     </header>
     <div id="v" aria-live="polite"></div>
 
-    <!-- Pastki zamonaviy mobil navigatsiya menyusi -->
+    <!-- Pastki zamonaviy mobil navigatsiya menyusi (to'q ko'k + tillarang dock) -->
     <nav class="ja-bottom-nav" id="ja-bottom-nav" aria-label="Asosiy navigatsiya" hidden>
       <div class="ja-bottom-nav-inner">
         <button type="button" class="ja-nav-item active" data-nav="home" onclick="navGo('home')" aria-label="Bosh sahifa">
@@ -116,8 +144,8 @@
   </main>
 
   <!-- Ma'lumotlar va sozlamalar -->
-  <script src="./js/nahv-data.js"></script>
-  <script src="./js/config.js"></script>
+  <script src="./js/nahv-data.js?v=4"></script>
+  <script src="./js/config.js?v=4"></script>
   <script>
     /* Supabase faqat config.js da URL kiritilganda yuklanadi — sayt tez va oflayn ochiladi */
     if (window.JA_CONFIG && window.JA_CONFIG.url && window.JA_CONFIG.key) {
@@ -125,9 +153,30 @@
     }
   </script>
   <!-- Asosiy platforma -->
-  <script src="./js/app.js"></script>
-  <script src="./js/text-mastery.js"></script>
-  <script src="./js/effects.js"></script>
-  <script src="./js/pwa.js"></script>
+  <script src="./js/app.js?v=4"></script>
+  <script src="./js/text-mastery.js?v=4"></script>
+  <script src="./js/effects.js?v=4"></script>
+  <script src="./js/pwa.js?v=4"></script>
+  <script>
+    /* Ochilish ekranini silliq yashirish (foydalanuvchi natijalari va sahifa tezligiga zarar yetkazmaydi) */
+    (function () {
+      var el = document.getElementById('ja-splash');
+      if (!el) return;
+      var seen = false;
+      try { seen = sessionStorage.getItem('ja_splash_seen') === '1'; } catch (e) {}
+      var hide = function () {
+        if (!el || el.classList.contains('is-hidden')) return;
+        el.classList.add('is-hidden');
+        setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 480);
+      };
+      if (seen) {
+        hide();
+        return;
+      }
+      try { sessionStorage.setItem('ja_splash_seen', '1'); } catch (e) {}
+      window.addEventListener('load', function () { setTimeout(hide, 1050); });
+      setTimeout(hide, 2200);
+    })();
+  </script>
 </body>
 </html>

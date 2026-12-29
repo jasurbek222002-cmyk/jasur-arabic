@@ -1,0 +1,1255 @@
+/* ==========================================================================
+   JASUR ARABIC — v4 Yagona Premium Islomiy Dizayn va Tungi Rejim Tuzatishlari
+   Palitra: To'q ko'k (#0B1A36 / #0D1B38), oqish krem (#F7F3EA), sokin tillarang (#E8C98A / #D7B779)
+   ========================================================================== */
+
+:root {
+  --ja-navy: #0B1A36;
+  --ja-navy-2: #12264A;
+  --ja-navy-soft: #1B335E;
+  --ja-cream: #F7F3EA;
+  --ja-cream-2: #EFE8D9;
+  --ja-surface: #FFFDF8;
+  --ja-gold: #D7B779;
+  --ja-gold-light: #F0CF8C;
+  --ja-gold-deep: #9E7836;
+  --ja-ink: #0F1E3A;
+  --ja-muted: #625C50;
+  --ja-border: #E5D9C3;
+  --ja-good: #166534;
+  --ja-bad: #991B1B;
+}
+
+/* Zarrachalar hech qachon yozuvlar, raqamlar yoki tugmalar ustini yopmasin */
+#ja-gold-dust {
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+main {
+  position: relative;
+  z-index: 2;
+}
+#v {
+  position: relative;
+  z-index: 3;
+}
+
+/* Asosiy fon (yorug' rejim — oqish krem + mayin naqsh, eski to'q ko'k gradientni bekor qilamiz) */
+html[data-ja-theme="light"] body,
+html:not([data-ja-theme="dark"]) body {
+  background-color: var(--ja-cream) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(181, 142, 77, 0.14) 1px, transparent 1.5px),
+    linear-gradient(180deg, #FBF8F1 0%, #F4EEE2 100%) !important;
+  background-size: 26px 26px, 100% 100% !important;
+  color: var(--ja-ink) !important;
+  font-family: Manrope, system-ui, -apple-system, sans-serif;
+}
+
+html[data-ja-theme="light"] main,
+html:not([data-ja-theme="dark"]) main {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-top: 12px !important;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* ==========================================================================
+   1. OCHILISH EKRANI (SPLASH SCREEN) — namunaga 100% mos
+   ========================================================================== */
+.ja-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #081326;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 24px) 24px env(safe-area-inset-bottom, 32px);
+  overflow: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.ja-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ja-splash-bg {
+  position: absolute;
+  inset: 0;
+  background: #081326 url('../assets/images/splash-bg.webp') center bottom / cover no-repeat;
+  transform: scale(1.02);
+  animation: jaSplashZoom 2.4s ease-out forwards;
+}
+
+.ja-splash-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 17, 37, 0.72) 0%,
+    rgba(8, 20, 43, 0.56) 46%,
+    rgba(8, 20, 43, 0.14) 76%,
+    rgba(6, 14, 30, 0.48) 100%
+  );
+}
+
+.ja-splash-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -12vh;
+  max-width: 340px;
+}
+
+.ja-splash-emblem {
+  width: 148px;
+  height: 148px;
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(232, 201, 138, 0.35),
+    0 0 36px rgba(232, 201, 138, 0.18);
+  animation: jaSplashPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ja-splash-emblem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ja-splash-title {
+  margin-top: 24px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(42px, 11vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #FAF5EB;
+  line-height: 1.08;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  animation: jaSplashFade 0.65s 0.12s ease both;
+}
+
+.ja-splash-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 210px;
+  margin: 14px auto 14px;
+  animation: jaSplashFade 0.65s 0.2s ease both;
+}
+
+.ja-splash-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 201, 138, 0.85), transparent);
+}
+
+.ja-splash-divider i {
+  width: 8px;
+  height: 8px;
+  background: #F0CF8C;
+  transform: rotate(45deg);
+  display: block;
+  box-shadow: 0 0 10px rgba(240, 207, 140, 0.75);
+}
+
+.ja-splash-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.35;
+  color: rgba(245, 238, 224, 0.92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  animation: jaSplashFade 0.65s 0.28s ease both;
+}
+
+.ja-splash-loader {
+  position: absolute;
+  z-index: 2;
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 16px) + 18px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.ja-splash-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0CF8C, #FAF3E0);
+  animation: jaSplashLoad 1.1s cubic-bezier(0.3, 0.9, 0.4, 1) forwards;
+}
+
+@keyframes jaSplashZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes jaSplashPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes jaSplashFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes jaSplashLoad {
+  0% { width: 8%; }
+  100% { width: 100%; }
+}
+
+/* ==========================================================================
+   2. HEADER — Yagona logo, Yangilash tugmasi, Dumaloq Tungi rejim, Telegram
+   ========================================================================== */
+header.ja-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  padding: 10px 0 14px !important;
+  margin: 0 0 14px !important;
+  border-bottom: 1px solid rgba(215, 183, 121, 0.45) !important;
+  position: relative;
+}
+
+header.ja-header::after {
+  display: none !important;
+}
+
+.ja-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1 1 auto;
+  box-shadow: none !important;
+  width: auto !important;
+}
+
+.ja-brand:hover {
+  background: transparent !important;
+}
+
+.ja-brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: block;
+  border: 1px solid rgba(215, 183, 121, 0.55);
+  box-shadow: 0 6px 16px rgba(11, 26, 54, 0.22);
+}
+
+.ja-brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ja-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ja-brand-copy b {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  line-height: 1.05 !important;
+  color: #0D1B38 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ja-brand-copy small {
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.1px !important;
+  text-transform: uppercase !important;
+  color: #7D6843 !important;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.ja-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+/* Yangilash tugmasi (doimiy, kompakt, yangi versiya bo'lsa oltin nuqta porlaydi) */
+.ja-update-btn {
+  position: relative;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #D7B779 !important;
+  background: #FFFDF7 !important;
+  color: #0D1B38 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  cursor: pointer;
+  flex: 0 0 38px;
+  box-shadow: 0 3px 10px rgba(11, 26, 54, 0.08) !important;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.ja-update-btn:active {
+  transform: scale(0.93);
+}
+
+.ja-update-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.ja-update-btn.is-checking .ja-update-icon {
+  animation: jaSpin 0.8s linear infinite;
+}
+
+.ja-update-dot {
+  display: none;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E09F2D;
+  border: 2px solid #FFFDF7;
+  box-shadow: 0 0 0 3px rgba(224, 159, 45, 0.28);
+}
+
+.ja-update-btn.has-update .ja-update-dot {
+  display: block;
+  animation: jaPulseDot 1.6s ease-in-out infinite;
+}
+
+.ja-update-btn.has-update {
+  border-color: #E09F2D !important;
+  background: linear-gradient(135deg, #F6E0AD, #DCBA73) !important;
+  color: #0B1A36 !important;
+}
+
+@keyframes jaSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes jaPulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* Dumaloq Tungi rejim tugmasi */
+header.ja-header .ja-theme-toggle {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #D7B779 !important;
+  background: #FFFDF7 !important;
+  color: #0D1B38 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 38px;
+  box-shadow: 0 3px 10px rgba(11, 26, 54, 0.08) !important;
+}
+
+header.ja-header .ja-theme-toggle .ja-theme-label {
+  display: none !important;
+}
+
+header.ja-header .ja-theme-toggle .ja-theme-icon {
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+
+/* Telegram tugmasi (to'q ko'k tabletka — namunaga mos) */
+header.ja-header a.tg {
+  margin-left: 0 !important;
+  background: linear-gradient(135deg, #0B1A36, #183059) !important;
+  color: #F6EEDB !important;
+  border: 1px solid rgba(215, 183, 121, 0.45) !important;
+  border-radius: 999px !important;
+  padding: 9px 14px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(11, 26, 54, 0.18) !important;
+}
+
+header.ja-header .ja-header-install {
+  border-radius: 999px !important;
+  padding: 8px 11px !important;
+  font-size: 11px !important;
+}
+
+/* ==========================================================================
+   3. BOSH SAHIFA — HERO VA YO'NALISH KARTALARI
+   ========================================================================== */
+.dashboard-hero {
+  border-radius: 24px !important;
+  border: 1px solid rgba(215, 183, 121, 0.4) !important;
+  box-shadow: 0 18px 40px rgba(11, 26, 54, 0.24) !important;
+  min-height: 295px !important;
+  background-position: 62% center !important;
+}
+
+.dashboard-hero::before {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 17, 37, 0.94) 0%,
+    rgba(10, 23, 48, 0.84) 48%,
+    rgba(10, 23, 48, 0.38) 100%
+  ) !important;
+}
+
+.dashboard-kicker {
+  color: #E8C98A !important;
+  letter-spacing: 1.7px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+}
+
+.dashboard-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #FAF5EB !important;
+  font-size: clamp(32px, 8.2vw, 48px) !important;
+  line-height: 1.08 !important;
+}
+
+.dashboard-hero h1 em {
+  color: #E8C98A !important;
+  font-style: italic;
+}
+
+.dashboard-hero p {
+  color: rgba(242, 235, 222, 0.88) !important;
+}
+
+.dashboard-actions button {
+  background: linear-gradient(135deg, #F5DFAD, #E2BE76) !important;
+  color: #0B1A36 !important;
+  border: 1px solid #F0CF8C !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  padding: 12px 18px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+.dashboard-actions button.secondary {
+  background: rgba(11, 26, 54, 0.56) !important;
+  color: #FAF3E0 !important;
+  border: 1px solid rgba(232, 201, 138, 0.55) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: none !important;
+}
+
+.dashboard-title .small-kicker {
+  color: #9E7836 !important;
+  letter-spacing: 1.5px !important;
+  font-weight: 800 !important;
+}
+
+.dashboard-title h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  color: #0D1B38 !important;
+}
+
+.dashboard-title p {
+  color: #625C50 !important;
+}
+
+.ja-feature-grid .feature-card {
+  border-radius: 24px !important;
+  border: 1px solid rgba(215, 183, 121, 0.35) !important;
+}
+
+.ja-feature-grid .feature-card .ja-card-bg-video {
+  opacity: 0.28 !important;
+}
+
+.ja-feature-grid .feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(145deg, rgba(11, 26, 54, 0.62) 0%, rgba(16, 36, 68, 0.42) 100%);
+  pointer-events: none;
+}
+
+.ja-feature-grid .feature-card > :not(.ja-card-bg-video):not(.card-arrow) {
+  position: relative;
+  z-index: 2;
+}
+
+.ja-feature-grid .feature-card .card-arrow {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  z-index: 3 !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: #0D1B38 !important;
+  color: #F0CF8C !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(232, 201, 138, 0.45) !important;
+}
+
+/* ==========================================================================
+   4. PASTKI NAVIGATSIYA DOCK (TO'Q KO'K + TILLARANG — namunaga mos)
+   ========================================================================== */
+.ja-bottom-nav {
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(100%, 720px) !important;
+  z-index: 920 !important;
+}
+
+.ja-bottom-nav-inner {
+  background: #0D1B38 !important;
+  border: 1px solid rgba(215, 183, 121, 0.3) !important;
+  border-bottom: none !important;
+  border-radius: 26px 26px 0 0 !important;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  box-shadow: 0 -10px 30px rgba(7, 17, 37, 0.32) !important;
+}
+
+.ja-nav-item {
+  color: rgba(230, 224, 210, 0.72) !important;
+  border-radius: 16px !important;
+  padding: 7px 2px 6px !important;
+}
+
+.ja-nav-item .ja-nav-icon {
+  stroke: rgba(230, 224, 210, 0.78) !important;
+}
+
+.ja-nav-item span {
+  color: rgba(230, 224, 210, 0.78) !important;
+  font-weight: 700 !important;
+}
+
+.ja-nav-item.active {
+  background: rgba(232, 201, 138, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 138, 0.38) !important;
+  color: #F0CF8C !important;
+}
+
+.ja-nav-item.active .ja-nav-icon {
+  stroke: #F0CF8C !important;
+}
+
+.ja-nav-item.active span {
+  color: #F0CF8C !important;
+  font-weight: 800 !important;
+}
+
+.ja-install-bar {
+  bottom: max(76px, calc(env(safe-area-inset-bottom, 8px) + 68px)) !important;
+  background: linear-gradient(135deg, #0B1A36 0%, #17305A 100%) !important;
+}
+
+/* ==========================================================================
+   5. SEMANTIK KLASSLAR (inline ranglar o'rniga — har ikki rejimda aniq)
+   ========================================================================== */
+.ja-kicker-gold {
+  color: #9E7836 !important;
+}
+
+.ja-sec-count {
+  color: #145349;
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ja-muted-panel {
+  text-align: center;
+  padding: 20px;
+  color: #5D6778;
+  font-size: 13px;
+}
+
+.ja-resolved-box {
+  text-align: center;
+  padding: 22px;
+  border-color: #38A169 !important;
+  background: #F0FFF4 !important;
+}
+
+.ja-resolved-box b {
+  color: #1F5B3C;
+  font-size: 16px;
+}
+
+.ja-resolved-box p {
+  font-size: 12.5px;
+  color: #276749;
+  margin-top: 6px;
+}
+
+.ja-hikmat-num {
+  font-size: 10px;
+  color: #9E7836;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.ja-hikmat-share-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid #D7B779;
+  border-radius: 12px;
+  background: #F8F3E8;
+  color: #0D1B38;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.ja-hikmat-share-btn:hover {
+  background: #EFE4CA;
+}
+
+.ja-panel-desc {
+  font-size: 12.5px;
+  color: #625C50;
+  line-height: 1.78;
+}
+
+.ja-explanation {
+  font-size: 12.5px;
+  color: #5B5346;
+  margin-top: 12px;
+  line-height: 1.65;
+}
+
+.ja-db-note {
+  font-size: 11.5px;
+  color: #70604A;
+  margin-top: 15px;
+}
+
+.ja-save-note {
+  text-align: center;
+  color: #625C50;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.ja-home-foot-note {
+  text-align: center;
+  color: #8A6D3B;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  margin: 22px 0 0;
+}
+
+.ja-btn-secondary {
+  background: #FFFDF8 !important;
+  color: #0D1B38 !important;
+  border: 1px solid #D7B779 !important;
+}
+
+.ja-btn-navy {
+  background: linear-gradient(135deg, #0D1B38, #193560) !important;
+  color: #FAF3E0 !important;
+  border: 1px solid rgba(215, 183, 121, 0.5) !important;
+}
+
+.ja-btn-danger {
+  background: #A3343A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #C55258 !important;
+}
+
+.ja-retry-hint {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #3D4A5C;
+  padding: 9px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #E5D9C3;
+}
+
+.ja-retry-desc {
+  font-size: 12.5px;
+  color: #625C50;
+  margin-bottom: 14px;
+}
+
+.ja-badge-err {
+  font-size: 12px;
+  font-weight: 800;
+  color: #991B1B;
+  background: #FEE2E2;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ja-res-pct {
+  color: #9E7836;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.jtm-desc {
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #5C6878;
+}
+
+.jtm-hint {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #5C6878;
+}
+
+/* Toast (yuqorida chiroyli ko'rinish) */
+.ja-toast {
+  background: #0D1B38 !important;
+  color: #FAF3E0 !important;
+  border: 1px solid rgba(232, 201, 138, 0.65) !important;
+  z-index: 1900 !important;
+}
+
+.ja-toast button {
+  background: linear-gradient(135deg, #F5DFAD, #E2BE76) !important;
+  color: #0B1A36 !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   6. TUNGI REJIM — BARCHA HARF, SON, TUGMA VA KARTALAR 100% RAVSHAN!
+   ========================================================================== */
+html[data-ja-theme="dark"] {
+  color-scheme: dark;
+  --ja-night-bg: #081326;
+  --ja-night-panel: #11203A;
+  --ja-night-panel2: #172B4B;
+  --ja-night-text: #F5EFE2;
+  --ja-night-muted: #C5D0DF;
+  --ja-night-border: #334A6E;
+  --ja-night-gold: #F0CF8C;
+}
+
+html[data-ja-theme="dark"] body {
+  background-color: #081326 !important;
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] main {
+  background: linear-gradient(180deg, rgba(12, 26, 51, 0.96), rgba(8, 19, 38, 0.98)) !important;
+  border-color: #24395A !important;
+  color: #F5EFE2 !important;
+}
+
+/* Header dark mode */
+html[data-ja-theme="dark"] header.ja-header {
+  border-color: rgba(215, 183, 121, 0.35) !important;
+}
+
+html[data-ja-theme="dark"] .ja-brand-copy b {
+  color: #FAF3E0 !important;
+}
+
+html[data-ja-theme="dark"] .ja-brand-copy small {
+  color: #E2C488 !important;
+}
+
+html[data-ja-theme="dark"] .ja-update-btn,
+html[data-ja-theme="dark"] header.ja-header .ja-theme-toggle {
+  background: #142645 !important;
+  color: #F0CF8C !important;
+  border-color: rgba(232, 201, 138, 0.65) !important;
+}
+
+html[data-ja-theme="dark"] .ja-update-dot {
+  border-color: #142645 !important;
+}
+
+html[data-ja-theme="dark"] header.ja-header a.tg {
+  background: linear-gradient(135deg, #E8C98A, #C8A158) !important;
+  color: #0B1A36 !important;
+  border-color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] .dashboard-title h2 {
+  color: #FAF3E0 !important;
+}
+
+html[data-ja-theme="dark"] .dashboard-title .small-kicker,
+html[data-ja-theme="dark"] .ja-kicker-gold,
+html[data-ja-theme="dark"] .ja-hikmat-num,
+html[data-ja-theme="dark"] .ja-home-foot-note,
+html[data-ja-theme="dark"] .ja-res-pct {
+  color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] .dashboard-title p,
+html[data-ja-theme="dark"] .ja-panel-desc,
+html[data-ja-theme="dark"] .ja-explanation,
+html[data-ja-theme="dark"] .ja-db-note,
+html[data-ja-theme="dark"] .ja-save-note,
+html[data-ja-theme="dark"] .ja-retry-desc,
+html[data-ja-theme="dark"] .ja-muted-panel,
+html[data-ja-theme="dark"] .jtm-desc,
+html[data-ja-theme="dark"] .jtm-hint {
+  color: #C5D0DF !important;
+}
+
+/* KRITIK TUZATISH: Nahv mavzu kartalari va 01..16 raqamlari */
+html[data-ja-theme="dark"] #v .topic-card,
+html[data-ja-theme="dark"] .ja-nahv-page .topic-card {
+  background: linear-gradient(145deg, #132542, #1A3155) !important;
+  border-color: #3B547A !important;
+  color: #F5EFE2 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-ja-theme="dark"] #v .topic-card b,
+html[data-ja-theme="dark"] #v .topic-card span {
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .topic-card small {
+  color: #C5D0DF !important;
+}
+
+html[data-ja-theme="dark"] #v .topic-card .topic-no,
+html[data-ja-theme="dark"] #v .topic-no {
+  background: rgba(232, 201, 138, 0.18) !important;
+  color: #F3D99B !important;
+  border: 1px solid rgba(232, 201, 138, 0.45) !important;
+}
+
+/* KRITIK TUZATISH: Nahv video foni yoqilganda oq fon o'rniga to'q shaffof ko'k */
+html[data-ja-theme="dark"] body.nahv-video-active #v > .top,
+html[data-ja-theme="dark"] body.nahv-video-active #v > .q,
+html[data-ja-theme="dark"] body.nahv-video-active #v > .res,
+html[data-ja-theme="dark"] body.nahv-video-active #v > .miss,
+html[data-ja-theme="dark"] body.nahv-video-active #v > .opt {
+  background: rgba(13, 27, 56, 0.92) !important;
+  color: #F5EFE2 !important;
+  border-color: #3B547A !important;
+}
+
+/* KRITIK TUZATISH: Ball pill (.pts), katta natija raqami (.res b), va javob raqamlari (.opt i) */
+html[data-ja-theme="dark"] #v .top,
+html[data-ja-theme="dark"] #v .top span {
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .pts {
+  background: rgba(232, 201, 138, 0.2) !important;
+  color: #F6DFA6 !important;
+  border: 1px solid rgba(232, 201, 138, 0.55) !important;
+}
+
+html[data-ja-theme="dark"] #v .res {
+  background: linear-gradient(145deg, #122440, #1B3357) !important;
+  border-color: #D7B779 !important;
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .res b {
+  color: #F3D48E !important;
+}
+
+html[data-ja-theme="dark"] #v .res small {
+  color: #C9D4E3 !important;
+}
+
+html[data-ja-theme="dark"] #v .miss,
+html[data-ja-theme="dark"] #v .miss span {
+  color: #E8E2D5 !important;
+}
+
+html[data-ja-theme="dark"] #v .miss b {
+  color: #F3D48E !important;
+}
+
+html[data-ja-theme="dark"] #v .opt {
+  background: #142744 !important;
+  border-color: #3A5378 !important;
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt span {
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt i {
+  background: #253E66 !important;
+  color: #F3D99B !important;
+  border: 1px solid rgba(232, 201, 138, 0.38) !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.ok {
+  background: #164438 !important;
+  border-color: #34D399 !important;
+  color: #ECFDF5 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.ok span {
+  color: #ECFDF5 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.ok i {
+  background: #10B981 !important;
+  color: #052E16 !important;
+  border-color: #34D399 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.no {
+  background: #4C1D24 !important;
+  border-color: #F87171 !important;
+  color: #FEF2F2 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.no span {
+  color: #FEF2F2 !important;
+}
+
+html[data-ja-theme="dark"] #v .opt.no i {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+  border-color: #FCA5A5 !important;
+}
+
+/* KRITIK TUZATISH: Natijalarim sahifasidagi barcha raqamlar va yozuvlar */
+html[data-ja-theme="dark"] .ja-sec-count {
+  color: #6EE7B7 !important;
+}
+
+html[data-ja-theme="dark"] .ja-section-meta,
+html[data-ja-theme="dark"] .ja-section-meta span {
+  color: #D2DCE8 !important;
+  border-top-color: #2E4566 !important;
+}
+
+html[data-ja-theme="dark"] .ja-section-meta .good {
+  color: #6EE7B7 !important;
+}
+
+html[data-ja-theme="dark"] .ja-section-meta .bad {
+  color: #FCA5A5 !important;
+}
+
+html[data-ja-theme="dark"] .ja-stat-num {
+  color: #6EE7B7 !important;
+}
+
+html[data-ja-theme="dark"] .ja-stat-num.danger {
+  color: #FCA5A5 !important;
+}
+
+html[data-ja-theme="dark"] .ja-mistake-topic-item span,
+html[data-ja-theme="dark"] .ja-badge-err {
+  background: rgba(248, 113, 113, 0.2) !important;
+  color: #FECACA !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+}
+
+html[data-ja-theme="dark"] .ja-mistake-tag,
+html[data-ja-theme="dark"] .ja-retry-tag {
+  color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] .ja-history-item-right b {
+  color: #F3D48E !important;
+}
+
+html[data-ja-theme="dark"] .ja-history-item-right small {
+  color: #C5D0DF !important;
+}
+
+html[data-ja-theme="dark"] .ja-resolved-box {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: #34D399 !important;
+}
+
+html[data-ja-theme="dark"] .ja-resolved-box b {
+  color: #A7F3D0 !important;
+}
+
+html[data-ja-theme="dark"] .ja-resolved-box p {
+  color: #D1FAE5 !important;
+}
+
+html[data-ja-theme="dark"] .ja-retry-hint {
+  background: #172B4B !important;
+  color: #E2E8F0 !important;
+  border-color: #3B547A !important;
+}
+
+html[data-ja-theme="dark"] .ja-retry-feedback.success {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: #34D399 !important;
+  color: #ECFDF5 !important;
+}
+
+html[data-ja-theme="dark"] .ja-retry-feedback.danger {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border-color: #F87171 !important;
+  color: #FEF2F2 !important;
+}
+
+html[data-ja-theme="dark"] .ja-mistake-action {
+  background: linear-gradient(135deg, #E8C98A, #C8A158) !important;
+  color: #0B1A36 !important;
+}
+
+/* Manhaj / setup / practice / empty-state / hikmatlar */
+html[data-ja-theme="dark"] #v .count-tag {
+  background: rgba(232, 201, 138, 0.18) !important;
+  color: #F3D99B !important;
+  border: 1px solid rgba(232, 201, 138, 0.4) !important;
+}
+
+html[data-ja-theme="dark"] #v .type-icon {
+  background: #1D3459 !important;
+  color: #F3D99B !important;
+}
+
+html[data-ja-theme="dark"] #v .test-type:nth-child(2) .type-icon {
+  background: #173F3B !important;
+  color: #6EE7B7 !important;
+}
+
+html[data-ja-theme="dark"] #v .test-type:nth-child(3) .type-icon {
+  background: #422A22 !important;
+  color: #FDBA74 !important;
+}
+
+html[data-ja-theme="dark"] #v .test-type b,
+html[data-ja-theme="dark"] #v .test-type .type-arrow {
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .test-type small {
+  color: #C5D0DF !important;
+}
+
+html[data-ja-theme="dark"] #v .practice-link {
+  background: rgba(232, 201, 138, 0.12) !important;
+  border-color: rgba(232, 201, 138, 0.5) !important;
+  color: #F3D99B !important;
+}
+
+html[data-ja-theme="dark"] #v .empty-state {
+  background: linear-gradient(145deg, #11203A, #192E4F) !important;
+  border-color: rgba(232, 201, 138, 0.5) !important;
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .empty-state h3 {
+  color: #FAF3E0 !important;
+}
+
+html[data-ja-theme="dark"] #v .empty-state p {
+  color: #C5D0DF !important;
+}
+
+html[data-ja-theme="dark"] #v .empty-state .empty-ar {
+  color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] #v .ja-hikmat-share-btn {
+  background: rgba(232, 201, 138, 0.15) !important;
+  border-color: rgba(232, 201, 138, 0.55) !important;
+  color: #F5DFAD !important;
+}
+
+html[data-ja-theme="dark"] #v .ja-btn-secondary {
+  background: #1B3153 !important;
+  color: #F5EFE2 !important;
+  border-color: #46628E !important;
+}
+
+html[data-ja-theme="dark"] #v .ja-btn-navy {
+  background: #0D1B38 !important;
+  color: #F5DFAD !important;
+  border-color: rgba(232, 201, 138, 0.55) !important;
+}
+
+html[data-ja-theme="dark"] #v .ja-btn-danger {
+  background: #991B1B !important;
+  color: #FFFFFF !important;
+  border-color: #F87171 !important;
+}
+
+/* Matnlarni o'zlashtirish (jtm) misol bloki & yordamchi yozuvlar */
+html[data-ja-theme="dark"] #v .jtm-example {
+  background: #0E1C33 !important;
+  border-color: #3A5378 !important;
+  color: #F5EFE2 !important;
+}
+
+html[data-ja-theme="dark"] #v .jtm-example small {
+  color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] #v .jtm-kicker {
+  color: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] #v .jtm-stat b {
+  color: #6EE7B7 !important;
+}
+
+/* Timer dialog va progress paneli */
+html[data-ja-theme="dark"] .tmBox {
+  background: #11203A !important;
+  color: #F5EFE2 !important;
+  border: 1px solid #3B547A !important;
+}
+
+html[data-ja-theme="dark"] #tmBar {
+  background: #0D1B38 !important;
+  color: #F5EFE2 !important;
+  border-color: rgba(232, 201, 138, 0.4) !important;
+}
+
+html[data-ja-theme="dark"] #tmNum {
+  color: #F0CF8C !important;
+}
+
+/* Dark rejimda Bosh sahifa tugmalari va dock o'z ko'rinishini saqlasin */
+html[data-ja-theme="dark"] .dashboard-actions button:not(.secondary) {
+  background: linear-gradient(135deg, #F5DFAD, #E2BE76) !important;
+  color: #0B1A36 !important;
+}
+
+html[data-ja-theme="dark"] .dashboard-actions button.secondary {
+  background: rgba(11, 26, 54, 0.72) !important;
+  color: #FAF3E0 !important;
+  border-color: rgba(232, 201, 138, 0.55) !important;
+}
+
+html[data-ja-theme="dark"] .ja-brand,
+html[data-ja-theme="dark"] .ja-brand:hover {
+  background: transparent !important;
+  border: none !important;
+}
+
+html[data-ja-theme="dark"] .ja-nav-item:not(.active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: rgba(230, 224, 210, 0.72) !important;
+}
+
+html[data-ja-theme="dark"] .ja-nav-item.active {
+  background: rgba(232, 201, 138, 0.18) !important;
+  color: #F0CF8C !important;
+  border-color: rgba(232, 201, 138, 0.42) !important;
+}
+
+html[data-ja-theme="dark"] .ja-nav-item.active .ja-nav-icon {
+  stroke: #F0CF8C !important;
+}
+
+html[data-ja-theme="dark"] .ja-nav-item.active span {
+  color: #F0CF8C !important;
+}
+
+/* ==========================================================================
+   7. MOBIL EKRANLARGA MOSLASHUV (360px – 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  header.ja-header {
+    gap: 8px !important;
+  }
+  .ja-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .ja-brand-copy b {
+    font-size: 20px !important;
+  }
+  .ja-brand-copy small {
+    font-size: 8.2px !important;
+    letter-spacing: 0.75px !important;
+  }
+  .ja-header-actions {
+    gap: 5px;
+  }
+  .ja-update-btn,
+  header.ja-header .ja-theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px;
+  }
+  header.ja-header a.tg {
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+  .dashboard-hero {
+    padding: 24px 20px !important;
+    min-height: 270px !important;
+  }
+  .dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dashboard-actions button {
+    font-size: 12.5px !important;
+    padding: 10px 14px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  header.ja-header a.tg {
+    padding: 7px 9px !important;
+    font-size: 10.2px !important;
+  }
+  .ja-brand-copy small {
+    display: none;
+  }
+}

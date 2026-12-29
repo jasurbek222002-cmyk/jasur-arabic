@@ -48,7 +48,7 @@
       <button class="jtm-back" onclick="home()">← Bosh sahifa</button>
       <section class="jtm-hero"><div class="jtm-kicker">JASUR ARABIC · AMALIY TATBIQ</div><h1>Matnni o‘qing. Qolipni o‘zlashtiring. O‘zingiz yozing.</h1><p>Matndagi foydali jumla shakllarini mustaqil gaplarda qo‘llang va yangi mavzuda o‘z matningizni yarating.</p><div class="jtm-hero-ar">التَّطْبِيقُ</div></section>
       <div class="jtm-stat-row"><div class="jtm-stat"><b>${DEMO.length}</b><small>Namuna matn</small></div><div class="jtm-stat"><b>${DEMO.reduce((n,l)=>n+l.patterns.length,0)}</b><small>Jumla qolipi</small></div><div class="jtm-stat"><b>${done}</b><small>Yozilgan jumla</small></div></div>
-      <div class="jtm-section-title"><div><div class="jtm-kicker" style="color:#a47b49">MATNLAR KUTUBXONASI</div><h2>O‘rganishni boshlang</h2><p>Matnni o‘qing, so‘ng uning qoliplarini amalda qo‘llang.</p></div></div>
+      <div class="jtm-section-title"><div><div class="jtm-kicker" class="ja-kicker-gold">MATNLAR KUTUBXONASI</div><h2>O‘rganishni boshlang</h2><p>Matnni o‘qing, so‘ng uning qoliplarini amalda qo‘llang.</p></div></div>
       ${DEMO.map(l=>`<button class="jtm-lesson" onclick="jtmOpenLesson('${l.id}')"><span class="jtm-lesson-icon">نَصّ</span><span class="jtm-lesson-copy"><b>${escT(l.title)}</b><small>${escT(l.level)} · ${l.patterns.length} ta jumla qolipi</small><small>${escT(l.source)}</small></span><span class="jtm-arrow">↗</span></button>`).join('')}
       <div class="jtm-note">Eslatma: hozircha bitta namunaviy dars mavjud. U Al-Manhajul Alami kitobidan olingan asl matn emas. Kitob matnlari tegishli materiallar taqdim etilgach, asl holida kiritiladi.</div>
     </div>`);
@@ -60,9 +60,9 @@
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="openTextMastery()">← Matnlar ro‘yxati</button>
       <section class="jtm-hero"><div class="jtm-kicker">${escT(lesson.level)}</div><h1>${escT(lesson.title)}</h1><p>Avval matnni diqqat bilan o‘qing va mazmunini tushuning. Keyin jumla qoliplarini mashq qiling.</p><div class="jtm-hero-ar">اِقْرَأْ</div></section>
-      <div class="jtm-text-paper"><div class="jtm-kicker" style="color:#a47b49">النَّصُّ</div><div class="jtm-text-ar">${escT(lesson.text)}</div><p>${escT(lesson.uz)}</p></div>
+      <div class="jtm-text-paper"><div class="jtm-kicker" class="ja-kicker-gold">النَّصُّ</div><div class="jtm-text-ar">${escT(lesson.text)}</div><p>${escT(lesson.uz)}</p></div>
       <div class="jtm-note">${escT(lesson.source)}. Matn ostidagi lug‘at alohida takrorlanmaydi: talaba mavjud Manhaj lug‘at va iboralar bo‘limidan foydalanadi.</div>
-      <div class="jtm-card"><div class="jtm-kicker" style="color:#a47b49">KEYINGI QADAM</div><h2 style="font:700 21px Georgia,serif;margin:7px 0">Matnni o‘zlashtirish</h2><p style="font-size:11px;line-height:1.8;color:#728092">Matndan olingan jumla qoliplarini o‘rganing. Har bir qolip asosida beshta yangi jumla tuzing. Jumla qolipidagi namunani aynan ko‘chirmang. Barcha qoliplarga istalgan tartibda o‘tishingiz mumkin.</p><div class="jtm-actions"><button class="jtm-primary" onclick="jtmPractice('${lesson.id}',0)">Mashqlarni boshlash ↗</button><button class="jtm-secondary" onclick="jtmPractice('${lesson.id}',${lesson.patterns.length})">Yangi matn yozish</button></div></div>
+      <div class="jtm-card"><div class="jtm-kicker" class="ja-kicker-gold">KEYINGI QADAM</div><h2 style="font:700 21px Georgia,serif;margin:7px 0">Matnni o‘zlashtirish</h2><p class="jtm-desc">Matndan olingan jumla qoliplarini o‘rganing. Har bir qolip asosida beshta yangi jumla tuzing. Jumla qolipidagi namunani aynan ko‘chirmang. Barcha qoliplarga istalgan tartibda o‘tishingiz mumkin.</p><div class="jtm-actions"><button class="jtm-primary" onclick="jtmPractice('${lesson.id}',0)">Mashqlarni boshlash ↗</button><button class="jtm-secondary" onclick="jtmPractice('${lesson.id}',${lesson.patterns.length})">Yangi matn yozish</button></div></div>
     </div>`);
   }
   window.jtmPractice=(id,idx)=>{
@@ -78,10 +78,10 @@
     const inputs=saved.map((x,i)=>`<div class="jtm-field"><label>YANGI JUMLA ${i+1}</label><input dir="rtl" lang="ar" autocomplete="off" value="${escT(x)}" placeholder="اُكْتُبْ جُمْلَةً جَدِيدَةً" oninput="jtmSaveSentence(${patternIndex},${i},this.value)"></div>`).join('');
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="jtmOpenLesson('${lesson.id}')">← Matnga qaytish</button>
-      <div class="jtm-kicker" style="color:#a47b49">1-BOSQICH · JUMLA QOLIPLARI</div>
+      <div class="jtm-kicker" class="ja-kicker-gold">1-BOSQICH · JUMLA QOLIPLARI</div>
       <div class="jtm-section-title"><div><h2>${escT(lesson.title)}</h2><p>Qoliplarni istalgan tartibda mashq qiling. Keyingi qolip ochiq.</p></div><span class="jtm-step-pill">${patternIndex+1}/${lesson.patterns.length}</span></div>
       <div class="jtm-pattern-nav">${nav}<button onclick="jtmPractice('${lesson.id}',${lesson.patterns.length})">Yangi matn ↗</button></div>
-      <section class="jtm-pattern"><div class="jtm-kicker" style="color:#a47b49">JUMLA QOLIPI ${patternIndex+1}</div><h3>${escT(pat.form)}</h3><p class="jtm-meaning">${escT(pat.meaning)}</p><div class="jtm-example"><small>MATNDAGI NAMUNA</small><div>${escT(pat.example)}</div></div><p style="font-size:10px;color:#788493;line-height:1.7">${escT(pat.hint)}</p></section>
+      <section class="jtm-pattern"><div class="jtm-kicker" class="ja-kicker-gold">JUMLA QOLIPI ${patternIndex+1}</div><h3>${escT(pat.form)}</h3><p class="jtm-meaning">${escT(pat.meaning)}</p><div class="jtm-example"><small>MATNDAGI NAMUNA</small><div>${escT(pat.example)}</div></div><p class="jtm-hint">${escT(pat.hint)}</p></section>
       <div class="jtm-step-head"><b style="font-size:13px">Mustaqil jumlalar</b><span class="jtm-count">${total}/5 kiritildi</span></div><div class="jtm-status"><strong>Tekshiruv hozircha o‘chiq.</strong> Jumlalaringiz saqlanadi, ammo AI ulanmagani sababli to‘g‘ri yoki xato deb baholanmaydi va bajarilgan deb belgilanmaydi.</div>
       ${inputs}
       <div class="jtm-note">Har bir jumla matndagi tayyor gapdan farq qilishi va yangi mazmun ifodalashi kerak. Hozircha yozuvlar qurilmangizda saqlanadi. AI tekshiruvi yo‘q: shu sababli bu jumlalar hali bajarilgan deb belgilanmaydi.</div>
@@ -98,7 +98,7 @@
     const p=getLessonProgress(),draft=p.draft||'';
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="jtmPractice('${lesson.id}',${lesson.patterns.length-1})">← Qoliplarga qaytish</button>
-      <div class="jtm-kicker" style="color:#a47b49">2-BOSQICH · MUSTAQIL MATN</div>
+      <div class="jtm-kicker" class="ja-kicker-gold">2-BOSQICH · MUSTAQIL MATN</div>
       <section class="jtm-hero"><div class="jtm-kicker">YANGI MATN YARATISH</div><h1>O‘rgangan qoliplaringizni yangi mavzuda qo‘llang.</h1><p>Avvalgi matnni ko‘chirmang. O‘z fikringizni yangi mazmunda bayon qiling.</p><div class="jtm-hero-ar">تَعْبِيرٌ</div></section>
       <div class="jtm-final-prompt"><b>Mavzu: ${escT(lesson.writingTopic)}</b><p>${escT(lesson.writingGuide)}</p></div>
       <div class="jtm-field"><label>YANGI MATNINGIZNI ARAB TILIDA YOZING</label><textarea dir="rtl" lang="ar" placeholder="اُكْتُبْ نَصًّا جَدِيدًا هُنَا..." oninput="jtmSaveDraft(this.value)">${escT(draft)}</textarea></div>

@@ -2,14 +2,21 @@
   "name": "Jasur Arabic — Arab tili ta’lim platformasi",
   "short_name": "Jasur Arabic",
   "description": "Arab tili ta’lim platformasi: Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — o‘zbek tilida.",
+  "id": "./",
   "lang": "uz",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#111D3B",
-  "theme_color": "#111D3B",
+  "background_color": "#0B1A36",
+  "theme_color": "#0B1A36",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "handle_links": "preferred",
+  "prefer_related_applications": false,
   "categories": ["education", "books", "reference"],
   "icons": [
     {
