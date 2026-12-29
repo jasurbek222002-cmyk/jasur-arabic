@@ -1,5 +1,5 @@
 /* Jasur Arabic — Service Worker (oflayn rejim va tez keshlash) */
-const CACHE_VERSION = 'jasur-arabic-v1';
+const CACHE_VERSION = 'jasur-arabic-v2';
 const CORE_CACHE = CACHE_VERSION + '-core';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 

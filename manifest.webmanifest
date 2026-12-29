@@ -1,7 +1,7 @@
 {
   "name": "Jasur Arabic — Arab tili ta’lim platformasi",
   "short_name": "Jasur Arabic",
-  "description": "Arab tili ta’lim platformasi: Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — o‘zbek tilida, kompyuter va Android uchun.",
+  "description": "Arab tili ta’lim platformasi: Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — o‘zbek tilida.",
   "lang": "uz",
   "dir": "ltr",
   "start_url": "./",
