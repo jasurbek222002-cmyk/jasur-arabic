@@ -44,7 +44,7 @@
       </svg>
       <div>
         <b>Jasur Arabic</b>
-        <small>Ilm, til, taraqqiyot</small>
+        <small>Arab tilini o‘rganishning yangi bosqichi</small>
       </div>
       <button class="ja-header-install" id="ja-header-install" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📲 O‘rnatish</button>
       <button class="ja-theme-toggle" id="ja-theme-toggle" type="button" aria-label="Tungi rejimga o‘tish" title="Tungi rejimga o‘tish">
@@ -54,7 +54,65 @@
       <a class="tg" id="tg" href="https://t.me/jasur_arabic" target="_blank" rel="noopener">✈ Telegram kanal</a>
     </header>
     <div id="v" aria-live="polite"></div>
-    <footer>Jasur Arabic</footer>
+
+    <!-- Pastki zamonaviy mobil navigatsiya menyusi -->
+    <nav class="ja-bottom-nav" id="ja-bottom-nav" aria-label="Asosiy navigatsiya" hidden>
+      <div class="ja-bottom-nav-inner">
+        <button type="button" class="ja-nav-item active" data-nav="home" onclick="navGo('home')" aria-label="Bosh sahifa">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Bosh sahifa</span>
+        </button>
+        <button type="button" class="ja-nav-item" data-nav="manhaj" onclick="navGo('manhaj')" aria-label="Manhaj">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Manhaj</span>
+        </button>
+        <button type="button" class="ja-nav-item" data-nav="nahv" onclick="navGo('nahv')" aria-label="Nahv">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Nahv</span>
+        </button>
+        <button type="button" class="ja-nav-item" data-nav="results" onclick="navGo('results')" aria-label="Natijalarim">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+          <span>Natijalarim</span>
+        </button>
+        <button type="button" class="ja-nav-item" data-nav="hikmatlar" onclick="navGo('hikmatlar')" aria-label="Hikmatlar">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4 21l3.39-.97C8.93 20.64 10.41 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"></path>
+            <circle cx="12" cy="11" r="2.5"></circle>
+          </svg>
+          <span>Hikmatlar</span>
+        </button>
+        <button type="button" class="ja-nav-item" data-nav="matnlar" onclick="navGo('matnlar')" aria-label="Matnlar">
+          <svg class="ja-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+            <line x1="7" y1="8" x2="17" y2="8"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="7" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>Matnlar</span>
+        </button>
+      </div>
+    </nav>
+
+    <footer>Jasur Arabic — Arab tilini o‘rganishning yangi bosqichi</footer>
   </main>
 
   <!-- Ma'lumotlar va sozlamalar -->

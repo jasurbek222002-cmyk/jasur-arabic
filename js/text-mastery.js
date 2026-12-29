@@ -40,7 +40,9 @@
   function countSaved(){
     let n=0;DEMO.forEach(l=>{const p=progress[l.id]?.patterns||{};Object.values(p).forEach(a=>n+=a.filter(x=>String(x||'').trim()).length)});return n;
   }
+  const syncNav=()=>{if(window.setBottomNavVisible)window.setBottomNavVisible(true);if(window.setActiveNav)window.setActiveNav('matnlar')};
   function renderHome(){
+    syncNav();
     const done=countSaved();
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="home()">← Bosh sahifa</button>
@@ -53,6 +55,7 @@
   }
   window.jtmOpenLesson=id=>{lesson=DEMO.find(x=>x.id===id)||DEMO[0];renderLesson()};
   function renderLesson(){
+    syncNav();
     const p=getLessonProgress();
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="openTextMastery()">← Matnlar ro‘yxati</button>
@@ -68,6 +71,7 @@
     patternIndex=Math.max(0,Math.min(idx,lesson.patterns.length-1));renderPattern();
   };
   function renderPattern(){
+    syncNav();
     const p=getLessonProgress(),saved=p.patterns[patternIndex]||['','','','',''],pat=lesson.patterns[patternIndex];
     const total=saved.filter(x=>String(x||'').trim()).length;
     const nav=lesson.patterns.map((x,i)=>`<button class="${i===patternIndex?'active':''}" onclick="jtmPractice('${lesson.id}',${i})">Qolip ${i+1}</button>`).join('');
@@ -90,6 +94,7 @@
     const el=document.querySelector('.jtm-count');if(el)el.textContent=n+'/5 kiritildi';
   };
   function renderComposition(){
+    syncNav();
     const p=getLessonProgress(),draft=p.draft||'';
     V(`<div class="jtm-wrap">
       <button class="jtm-back" onclick="jtmPractice('${lesson.id}',${lesson.patterns.length-1})">← Qoliplarga qaytish</button>

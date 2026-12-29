@@ -218,12 +218,23 @@ function localRpc(f,p){
 if(f=='start_test'){const pool=ITEMS.filter(x=>(p.p_book=='ALL'||x[0]==p.p_book)&&(p.p_kind==2||x[1]==p.p_kind));
 const qs=mix(pool).slice(0,20).map(x=>{const rev=Math.random()<.5,i=rev?2:3,right=x[i];
 const wrong=[...new Set(mix(ITEMS.filter(y=>y[0]==x[0]&&y[1]==x[1]&&y[2]!=x[2]&&y[3]!=x[3])).map(y=>y[i]))].slice(0,3),o=mix([right,...wrong]);
-return{prompt:rev?x[3]:x[2],ar_prompt:!rev,options:o,c:o.indexOf(right)}});
-A={book:p.p_book,name:p.p_name,qs,pos:0,good:0,ms:0,at:0};return 1}
+return{prompt:rev?x[3]:x[2],ar_prompt:!rev,options:o,c:o.indexOf(right),book:x[0]};});
+A={book:p.p_book,name:p.p_name,qs,pos:0,good:0,ms:0,at:0,miss:[]};return 1}
 if(f=='next_question'){const t=A.qs.length;if(A.pos<t){A.at=Date.now();return{...A.qs[A.pos],n:A.pos+1,total:t}}
 return{done:true,name:A.name,good:A.good,total:t,score:A.good*10,percent:Math.round(A.good*100/t),seconds:Math.round(A.ms/1000)}}
-if(f=='submit_answer'){const c=A.qs[A.pos].c,ok=p.p_choice==c;A.good+=ok;A.ms+=Date.now()-A.at;
-if(++A.pos==A.qs.length){const d=DBL(),k=A.name.toLowerCase(),r=d[k]||{name:A.name,good:0,total:0,ms:0,tests:0};r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[k]=r;LS.ja_res=JSON.stringify(d)}
+if(f=='submit_answer'){const cur=A.qs[A.pos],c=cur.c,ok=p.p_choice==c;A.good+=ok;A.ms+=Date.now()-A.at;
+if(!ok){
+  const m={section:'Manhaj',topic:label(cur.book||A.book),prompt:cur.prompt,ar_prompt:cur.ar_prompt,options:cur.options,answer:c,correctAnswerText:cur.options[c]};
+  A.miss=(A.miss||[]);A.miss.push(m);
+  if(typeof recordMistake==='function')recordMistake(m);
+}
+if(++A.pos==A.qs.length){
+  const d=DBL(),k=A.name.toLowerCase(),r=d[k]||{name:A.name,good:0,total:0,ms:0,tests:0};
+  r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[k]=r;LS.ja_res=JSON.stringify(d);
+  if(typeof recordTestAttempt==='function'){
+    recordTestAttempt({section:'Manhaj',topic:label(A.book),good:A.good,total:A.qs.length,score:A.good*10,seconds:Math.round(A.ms/1000),mistakes:A.miss||[]});
+  }
+}
 return{ok,correct:c}}
 return []}
 const FIXD=[[4, "مُفَاوَضٌ", "مُفَاوِضٌ"], [6, "ضِيَاعٌ", "ضَيَاعٌ"], [6, "عَمَرِتِ الدَّارُ", "عَمَرَتِ الدَّارُ"], [7, "هَنِيهَةٌ", "هُنَيْهَةٌ"], [7, "اِطْمَأَّنَ بَالُهُ", "اِطْمَأَنَّ بَالُهُ"], [8, "يُثَلِّجُ الأَعْصَابَ", "يُثْلِجُ الأَعْصَابَ"]];
@@ -243,8 +254,605 @@ const HIKMAT_ART=['./assets/images/img-18.webp','./assets/images/img-19.webp','.
 const NAHV_QUESTIONS=window.JA_NAHV_QUESTIONS||[]; // Savollar tekshirilgan bankdan shu massivga yuklanadi.
 
 const NAHV_TOPICS=[['Kalima va uning turlari','1–25'],['Bino va mabniy','26–50'],['E’rob va uning turlari','51–96'],['Far’iy e’rob','97–165'],['Mamnū‘ min aṣ-ṣarf va af’olul xomsa','166–212'],['Mudori’ fe’lning i’robi','213–307'],['Shart fe’llari va jazm','308–344'],['Nakira, ma’rifa va zamirlar','345–451'],['Mubtada va xabar','452–475'],['Kāna, Inna va Zanna','476–532'],['Fā’il, nā’ib al-fā’il va maf’ullar','533–610'],['Nido va istisno','611–667'],['Tamyiz va hol','668–692'],['Son va sifat','693–745'],['Ta’kid, badal va atf','746–804'],['Harfi jarr va izofa','805–846']];
-function login(){V(`<section class="entry-screen"><video class="entry-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="./assets/videos/entry.mp4" type="video/mp4"></video><div class="entry-copy"><div class="entry-kicker">JASUR ARABIC · ILMGA QADAM</div><h1>Arab tilini<br><span>zavq bilan</span> o‘rganing.</h1><p>Bilimingizni sinang, so‘z boyligingizni kengaytiring va har bir bosqichda o‘zingizni kashf eting.</p></div><form class="entry-card" onsubmit="event.preventDefault();enterPlatform()"><span class="entry-label">XUSH KELIBSIZ</span><h2>Platformaga kirish</h2><p>Davom etish uchun ism va familiyangizni kiriting.</p><label class="field-label" for="entryName">Ism va familiya</label><input id="entryName" maxlength="40" autocomplete="name" placeholder="Masalan: Ali Valiyev" value="${esc(LS.ja_name||'')}" required><button class="entry-submit" type="submit">Platformaga kirish <span>→</span></button><div class="entry-foot"><b>JASUR ARABIC</b><span>Ilm · Til · Taraqqiyot</span></div></form></section>`)}
-function enterPlatform(){const n=$('#entryName').value.trim();if(n.length<3){$('#entryName').focus();return}LS.ja_name=n;home()}
+function setBottomNavVisible(visible){
+  const el=document.getElementById('ja-bottom-nav');
+  if(!el)return;
+  if(visible){
+    el.removeAttribute('hidden');
+    el.style.display='block';
+  }else{
+    el.setAttribute('hidden','');
+    el.style.display='none';
+  }
+}
+function setActiveNav(navKey){
+  const items=document.querySelectorAll('.ja-nav-item');
+  items.forEach(item=>{
+    if(item.getAttribute('data-nav')===navKey)item.classList.add('active');
+    else item.classList.remove('active');
+  });
+}
+function navGo(target){
+  try{audio()}catch(e){}
+  if(target==='home')home();
+  else if(target==='manhaj')openManhaj();
+  else if(target==='nahv')openNahv();
+  else if(target==='results')openMyResults();
+  else if(target==='hikmatlar')openHikmatlar();
+  else if(target==='matnlar'){
+    if(typeof openTextMastery==='function')openTextMastery();
+    else home();
+  }
+}
+
+function getStudentName(){
+  return (LS.ja_name||'').trim()||'Jasur Alijon';
+}
+function getTestHistory(){
+  try{return JSON.parse(LS.ja_tests_history||'[]')}catch(e){return []}
+}
+function saveTestHistory(list){
+  try{LS.ja_tests_history=JSON.stringify(list.slice(0,300))}catch(e){}
+}
+function getMistakesBank(){
+  try{return JSON.parse(LS.ja_mistakes_bank||'[]')}catch(e){return []}
+}
+function saveMistakesBank(list){
+  try{LS.ja_mistakes_bank=JSON.stringify(list.slice(0,500))}catch(e){}
+}
+
+function seedJasurDataIfNeeded(){
+  const currentName=getStudentName();
+  if(currentName.toLowerCase()!=='jasur alijon')return;
+  const history=getTestHistory();
+  if(history.some(t=>(t.name||'').toLowerCase()==='jasur alijon'))return;
+
+  // 4 ta test: 80 ta savol, 28 to'g'ri, 52 noto'g'ri (Aynan rasmdagi ko'rsatkichlar)
+  const seedTests=[
+    {
+      id:'seed_1',
+      name:'Jasur Alijon',
+      section:'Nahv',
+      topic:'Kalima va uning turlari',
+      good:6,
+      total:20,
+      score:60,
+      percent:30,
+      seconds:145,
+      mistakesCount:14,
+      createdAt:new Date(Date.now()-3600000*5).toISOString()
+    },
+    {
+      id:'seed_2',
+      name:'Jasur Alijon',
+      section:'Nahv',
+      topic:'Bino va mabniy',
+      good:7,
+      total:20,
+      score:70,
+      percent:35,
+      seconds:160,
+      mistakesCount:13,
+      createdAt:new Date(Date.now()-3600000*3).toISOString()
+    },
+    {
+      id:'seed_3',
+      name:'Jasur Alijon',
+      section:'Manhaj',
+      topic:'Manhaj 1B',
+      good:8,
+      total:20,
+      score:80,
+      percent:40,
+      seconds:120,
+      mistakesCount:12,
+      createdAt:new Date(Date.now()-3600000*2).toISOString()
+    },
+    {
+      id:'seed_4',
+      name:'Jasur Alijon',
+      section:'Hikmatlar',
+      topic:'Hikmatlar testi',
+      good:7,
+      total:20,
+      score:70,
+      percent:35,
+      seconds:110,
+      mistakesCount:13,
+      createdAt:new Date(Date.now()-3600000*1).toISOString()
+    }
+  ];
+  saveTestHistory(seedTests);
+
+  const seedMistakes=[];
+  if(Array.isArray(NAHV_QUESTIONS)&&NAHV_QUESTIONS.length>=10){
+    NAHV_QUESTIONS.slice(0,10).forEach((q,idx)=>{
+      seedMistakes.push({
+        id:'seed_m_nahv_'+idx,
+        userName:'Jasur Alijon',
+        section:'Nahv',
+        topic:q.topic||'Kalima va uning turlari',
+        prompt:q.q,
+        ar_prompt:false,
+        options:q.options,
+        answer:q.answer,
+        correctAnswerText:q.options[q.answer],
+        explanation:q.explanation||'',
+        wrongCount:1,
+        createdAt:new Date(Date.now()-3600000*4+idx*60000).toISOString(),
+        resolved:false
+      });
+    });
+  }
+  if(Array.isArray(HIKMAT_DATA)&&HIKMAT_DATA.length>=5){
+    HIKMAT_DATA.slice(0,5).forEach((h,idx)=>{
+      seedMistakes.push({
+        id:'seed_m_hikmat_'+idx,
+        userName:'Jasur Alijon',
+        section:'Hikmatlar',
+        topic:'Hikmatlar yodlash',
+        prompt:h.ar,
+        ar_prompt:true,
+        options:[h.uz,'Ilm olish farzdir','Sabr — muvaffaqiyat kaliti','Vaqt qadriga yeting'],
+        answer:0,
+        correctAnswerText:h.uz,
+        explanation:'Hikmat tarjimasi: '+h.uz,
+        wrongCount:1,
+        createdAt:new Date(Date.now()-3600000*2+idx*60000).toISOString(),
+        resolved:false
+      });
+    });
+  }
+  if(seedMistakes.length>0){
+    saveMistakesBank(seedMistakes);
+  }
+}
+
+function getAllTestsForCurrentUser(){
+  seedJasurDataIfNeeded();
+  const currentName=getStudentName().toLowerCase();
+  let history=getTestHistory().filter(x=>(x.name||'').toLowerCase()===currentName);
+
+  try{
+    const nahvHist=JSON.parse(LS.ja_nahv_history||'[]');
+    nahvHist.forEach(nh=>{
+      if((nh.name||'').toLowerCase()===currentName){
+        const id=nh.id||('nh_'+(nh.createdAt||nh.created_at||''));
+        if(!history.some(h=>h.id===id||h.createdAt===nh.createdAt)){
+          history.push({
+            id,
+            name:nh.name,
+            section:'Nahv',
+            topic:nh.topic==='all'?'Aralash test':(nh.topic||'Nahv tatbiqiy'),
+            good:Number(nh.correct)||0,
+            total:Number(nh.total)||20,
+            score:(Number(nh.correct)||0)*10,
+            percent:Math.round(((Number(nh.correct)||0)/(Number(nh.total)||20))*100),
+            seconds:Number(nh.seconds)||0,
+            mistakesCount:Math.max(0,(Number(nh.total)||20)-(Number(nh.correct)||0)),
+            createdAt:nh.createdAt||nh.created_at||new Date().toISOString()
+          });
+        }
+      }
+    });
+  }catch(e){}
+
+  history.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  return history;
+}
+
+function recordMistake(data){
+  if(!data||!data.prompt||!Array.isArray(data.options))return;
+  const currentName=getStudentName().toLowerCase();
+  const bank=getMistakesBank();
+  const normPrompt=String(data.prompt).trim();
+
+  const existing=bank.find(m=>
+    (m.userName||'').toLowerCase()===currentName&&
+    m.prompt.trim()===normPrompt&&
+    !m.resolved
+  );
+
+  if(!existing){
+    const newMistake={
+      id:'m_'+Date.now()+'_'+Math.floor(Math.random()*10000),
+      userName:getStudentName(),
+      section:data.section||'Manhaj',
+      topic:data.topic||data.section||'Mavzu',
+      prompt:normPrompt,
+      ar_prompt:Boolean(data.ar_prompt),
+      options:data.options.slice(),
+      answer:typeof data.answer==='number'?data.answer:data.options.indexOf(data.correctAnswerText),
+      correctAnswerText:data.correctAnswerText||(data.options[data.answer]||''),
+      explanation:data.explanation||'',
+      wrongCount:1,
+      createdAt:new Date().toISOString(),
+      resolved:false
+    };
+    bank.unshift(newMistake);
+  }else{
+    existing.wrongCount=(existing.wrongCount||1)+1;
+    existing.updatedAt=new Date().toISOString();
+  }
+  saveMistakesBank(bank);
+}
+
+function recordTestAttempt(data){
+  const currentName=getStudentName();
+  const history=getTestHistory();
+  const attempt={
+    id:'t_'+Date.now()+'_'+Math.floor(Math.random()*10000),
+    name:currentName,
+    section:data.section||'Manhaj',
+    topic:data.topic||'Sinov',
+    good:Number(data.good)||0,
+    total:Number(data.total)||0,
+    score:Number(data.score)||(Number(data.good)*10),
+    percent:Math.round(((Number(data.good)||0)/(Number(data.total)||1))*100),
+    seconds:Number(data.seconds)||0,
+    mistakesCount:Math.max(0,(Number(data.total)||0)-(Number(data.good)||0)),
+    createdAt:new Date().toISOString()
+  };
+  history.unshift(attempt);
+  saveTestHistory(history);
+
+  if(Array.isArray(data.mistakes)){
+    data.mistakes.forEach(m=>recordMistake(m));
+  }
+}
+
+function openMyResults(){
+  setActiveNav('results');
+  setBottomNavVisible(true);
+
+  const studentName=getStudentName();
+  const tests=getAllTestsForCurrentUser();
+  const allMistakes=getMistakesBank().filter(m=>(m.userName||'').toLowerCase()===studentName.toLowerCase());
+  const activeMistakes=allMistakes.filter(m=>!m.resolved);
+  const resolvedMistakes=allMistakes.filter(m=>m.resolved);
+
+  const totalTests=tests.length;
+  const totalQuestions=tests.reduce((sum,t)=>sum+(Number(t.total)||0),0);
+  const totalCorrect=tests.reduce((sum,t)=>sum+(Number(t.good)||0),0);
+  const totalWrong=Math.max(0,totalQuestions-totalCorrect);
+  const mastery=totalQuestions>0?Math.round((totalCorrect/totalQuestions)*100):0;
+
+  // Bo'limlar kesimida
+  const sections=[
+    {key:'Manhaj',name:'Manhaj',desc:'Lug‘at va iboralar'},
+    {key:'Nahv',name:'Nahv Tatbiqiy',desc:'Grammatika va qoidalar'},
+    {key:'Hikmatlar',name:'Hikmatlar',desc:'Hikmatlar va yodlash'}
+  ];
+
+  const sectionCards=sections.map(sec=>{
+    const sTests=tests.filter(t=>t.section===sec.key);
+    const sQ=sTests.reduce((acc,t)=>acc+(Number(t.total)||0),0);
+    const sGood=sTests.reduce((acc,t)=>acc+(Number(t.good)||0),0);
+    const sWrong=Math.max(0,sQ-sGood);
+    const sPct=sQ>0?Math.round((sGood/sQ)*100):0;
+    return `
+      <div class="ja-section-box">
+        <div class="ja-section-box-header">
+          <b>${esc(sec.name)}</b>
+          <strong style="color:#17544C;font-size:18px">${sTests.length} ta test</strong>
+        </div>
+        <small>${esc(sec.desc)}</small>
+        <div class="ja-section-meta">
+          <span>${sQ} savol</span>
+          <span class="good">${sGood} to‘g‘ri</span>
+          <span class="bad">${sWrong} xato</span>
+          <span>${sPct}%</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Ko'proq xato qilingan mavzular
+  const topicCounts={};
+  allMistakes.forEach(m=>{
+    const key=(m.section?m.section+' · ':'')+(m.topic||'Mavzu');
+    topicCounts[key]=(topicCounts[key]||0)+(m.wrongCount||1);
+  });
+  tests.forEach(t=>{
+    const wrong=(t.total||0)-(t.good||0);
+    if(wrong>0&&t.topic){
+      const key=(t.section?t.section+' · ':'')+t.topic;
+      if(!topicCounts[key])topicCounts[key]=wrong;
+    }
+  });
+  const sortedTopics=Object.entries(topicCounts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+  const topicListHtml=sortedTopics.length>0?`
+    <div class="ja-mistake-topic-list">
+      ${sortedTopics.map(([topName,count])=>`
+        <div class="ja-mistake-topic-item">
+          <b>${esc(topName)}</b>
+          <span>${count} ta xato</span>
+        </div>
+      `).join('')}
+    </div>
+  `:`<div class="content-panel" style="font-size:13px;color:#687486;text-align:center">Hozircha xato qilingan mavzular yo‘q — ajoyib natija!</div>`;
+
+  // Xato savollarni qayta ishlash ro'yxati
+  const mistakesHtml=activeMistakes.length>0?`
+    <div class="ja-mistakes-container">
+      ${activeMistakes.slice(0,25).map(m=>`
+        <article class="ja-mistake-card" onclick="openRetryMistake('${m.id}')" role="button" tabindex="0">
+          <div class="ja-mistake-info">
+            <span class="ja-mistake-tag">${esc(m.section)} · ${esc(m.topic)}</span>
+            <div class="ja-mistake-prompt ${m.ar_prompt?'ar':''}">${esc(m.prompt)}</div>
+          </div>
+          <button type="button" class="ja-mistake-action" onclick="event.stopPropagation();openRetryMistake('${m.id}')">Qayta ishlash ↺</button>
+        </article>
+      `).join('')}
+    </div>
+  `:(resolvedMistakes.length>0?`
+    <div class="content-panel" style="text-align:center;padding:22px;border-color:#38a169;background:#f0fff4">
+      <b style="color:#276749;font-size:16px">🎉 Barakalla! Barcha xato savollar qayta ishlandi!</b>
+      <p style="font-size:12.5px;color:#2f855a;margin-top:6px">Siz ilgari xato qilgan barcha savollarni muvaffaqiyatli to‘g‘rilab chiqdingiz.</p>
+    </div>
+  `:`
+    <div class="content-panel" style="text-align:center;padding:20px;color:#687486;font-size:13px">
+      Hozircha xato ishlangan savollar mavjud emas. Sinov topshirgach, xato javoblar aynan shu yerda qayta ishlash uchun jamlanadi.
+    </div>
+  `);
+
+  // Testlar tarixi ro'yxati
+  const historyHtml=tests.length>0?`
+    <div class="ja-history-list">
+      ${tests.slice(0,15).map(t=>{
+        const d=new Date(t.createdAt);
+        const dateStr=!isNaN(d.getTime())?d.toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+        return `
+          <div class="ja-history-item">
+            <div class="ja-history-item-left">
+              <b>${esc(t.section)} · ${esc(t.topic)}</b>
+              <small>${dateStr}${t.seconds?' · '+t.seconds+' soniya':''}</small>
+            </div>
+            <div class="ja-history-item-right">
+              <b>${t.score} ball</b>
+              <small>${t.good} / ${t.total} (${t.percent}%)</small>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `:`<div class="content-panel" style="text-align:center;color:#687486;font-size:13px">Hozircha testlar tarixi mavjud emas.</div>`;
+
+  // Tavsiya matni
+  let recText='';
+  if(totalWrong>0){
+    recText=`Sizda ${totalWrong} ta noto'g'ri javob bor. Ularni qayta ko'rib chiqing, ayniqsa bir necha marta xato qilingan mavzularga ko'proq vaqt ajrating.`;
+  }else if(totalTests>0){
+    recText=`Barakalla! Barcha ishlangan savollarga to‘g‘ri javob bergansiz. Yangi bo‘limlarda o‘zingizni sinab ko‘ring!`;
+  }else{
+    recText=`Hush kelibsiz! Hali birorta test ishlamagansiz. Bosh sahifa yoki quyidagi menyu orqali testlarni boshlang!`;
+  }
+
+  V(`<div class="ja-results-page">
+    <button class="ja-back-pill" onclick="home()">← Bosh sahifa</button>
+
+    <!-- Shaxsiy hisobot bosh kartasi (Aynan rasmdagidek) -->
+    <section class="ja-report-hero">
+      <div class="ja-report-kicker">JASUR ARABIC · SHAXSIY HISOBOT</div>
+      <h1>${esc(studentName)}</h1>
+      <p>Ilm yo'lingizdagi har bir urinish va natijangiz.</p>
+      <div class="ja-report-mastery">
+        <div class="ja-mastery-bar">
+          <div class="ja-mastery-fill" style="width:${mastery}%"></div>
+        </div>
+        <div class="ja-mastery-label">O‘zlashtirish: ${mastery}%</div>
+      </div>
+    </section>
+
+    <!-- 2x2 Asosiy statistika paneli (Aynan rasmdagi 4 ta ko'rsatkich) -->
+    <div class="ja-stats-grid">
+      <div class="ja-stat-box">
+        <div class="ja-stat-num">${totalTests}</div>
+        <div class="ja-stat-lbl">Jami yakunlangan sinov</div>
+      </div>
+      <div class="ja-stat-box">
+        <div class="ja-stat-num">${totalQuestions}</div>
+        <div class="ja-stat-lbl">Jami ishlangan savol</div>
+      </div>
+      <div class="ja-stat-box">
+        <div class="ja-stat-num">${totalCorrect}</div>
+        <div class="ja-stat-lbl">To'g'ri javoblar</div>
+      </div>
+      <div class="ja-stat-box">
+        <div class="ja-stat-num danger">${totalWrong}</div>
+        <div class="ja-stat-lbl">Noto'g'ri javoblar</div>
+      </div>
+    </div>
+
+    <!-- Tavsiya bloki -->
+    <div class="ja-rec-card">
+      <span class="ja-rec-icon">📘</span>
+      <div>
+        <b>Tavsiya:</b> ${esc(recText)}
+      </div>
+    </div>
+
+    <!-- Bo'limlar kesimida -->
+    <h2 class="ja-section-title">Bo‘limlar kesimida</h2>
+    <div class="ja-sections-grid">
+      ${sectionCards}
+    </div>
+
+    <!-- Ko'proq xato qilingan mavzular -->
+    <h2 class="ja-section-title">Ko‘proq xato qilayotgan mavzulari</h2>
+    ${topicListHtml}
+
+    <!-- Xato savollarni qayta ishlash -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px">
+      <h2 class="ja-section-title" style="margin:0">Xato savollarni qayta ishlash</h2>
+      ${activeMistakes.length>0?`<span style="font-size:12px;font-weight:700;color:#A3343A;background:#FFF1F0;padding:4px 10px;border-radius:99px">${activeMistakes.length} ta xato</span>`:''}
+    </div>
+    <p style="font-size:12.5px;color:#7A7264;margin-bottom:14px">Noto‘g‘ri ishlangan savol ustiga bosing va uni qayta yechib mustahkamlang.</p>
+    ${mistakesHtml}
+
+    <!-- Testlar tarixi -->
+    <h2 class="ja-section-title">Testlar tarixi</h2>
+    ${historyHtml}
+  </div>`);
+}
+
+function openRetryMistake(mistakeId){
+  setActiveNav('results');
+  setBottomNavVisible(true);
+
+  const bank=getMistakesBank();
+  const m=bank.find(x=>x.id===mistakeId);
+  if(!m){
+    openMyResults();
+    return;
+  }
+
+  V(`<div class="ja-results-page">
+    <button class="ja-back-pill" onclick="openMyResults()">← Natijalarga qaytish</button>
+
+    <div class="ja-retry-screen">
+      <span class="ja-retry-tag">XATO SAVOLNI QAYTA ISHLASH · ${esc(m.section)} · ${esc(m.topic)}</span>
+      
+      <div class="ja-retry-q ${m.ar_prompt?'ar':''}">${esc(m.prompt)}</div>
+
+      <div class="ja-retry-opts" id="jaRetryOpts">
+        ${m.options.map((opt,i)=>`
+          <button type="button" class="opt" onclick="submitRetryAnswer('${m.id}', ${i})">
+            <i>${i+1}</i>
+            <span class="${m.ar_prompt?'':'ar'}">${esc(opt)}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div id="jaRetryFeedback"></div>
+    </div>
+  </div>`);
+}
+
+function submitRetryAnswer(mistakeId,choice){
+  const bank=getMistakesBank();
+  const m=bank.find(x=>x.id===mistakeId);
+  if(!m)return;
+
+  const buttons=document.querySelectorAll('#jaRetryOpts .opt');
+  buttons.forEach(b=>b.disabled=true);
+
+  const isCorrect=(choice===m.answer)||(m.correctAnswerText&&m.options[choice]===m.correctAnswerText);
+
+  if(isCorrect){
+    try{audio();snd([[660,0,.15],[880,.12,.15],[1320,.24,.35]],'sine')}catch(e){}
+    if(buttons[choice])buttons[choice].classList.add('ok');
+
+    m.resolved=true;
+    m.resolvedAt=new Date().toISOString();
+    saveMistakesBank(bank);
+
+    const nextM=bank.find(x=>!x.resolved&&x.id!==m.id&&(x.userName||'').toLowerCase()===getStudentName().toLowerCase());
+
+    const fb=document.getElementById('jaRetryFeedback');
+    if(fb){
+      fb.innerHTML=`
+        <div class="ja-retry-feedback success">
+          <b style="font-size:16px;display:block">🎉 Barakalla! To‘g‘ri javob!</b>
+          <p style="margin:6px 0 12px;font-size:13px;line-height:1.5">Ushbu savol muvaffaqiyatli qayta ishlandi va xatolar ro‘yxatidan chiqarildi.</p>
+          ${m.explanation?`<p style="font-size:12px;background:rgba(255,255,255,0.7);padding:8px 12px;border-radius:10px;margin-bottom:12px"><b>Izoh:</b> ${esc(m.explanation)}</p>`:''}
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="go" style="margin-top:0;flex:1;min-width:140px" onclick="openMyResults()">Natijalarga qaytish ↗</button>
+            ${nextM?`<button class="go" style="margin-top:0;flex:1;min-width:140px;background:#17384E" onclick="openRetryMistake('${nextM.id}')">Keyingi xato savol →</button>`:''}
+          </div>
+        </div>
+      `;
+    }
+  }else{
+    try{audio();snd([[392,0,.2],[262,.2,.45]],'square')}catch(e){}
+    if(buttons[choice])buttons[choice].classList.add('no');
+
+    const fb=document.getElementById('jaRetryFeedback');
+    if(fb){
+      fb.innerHTML=`
+        <div class="ja-retry-feedback danger">
+          <b style="font-size:15px;display:block">❌ Noto‘g‘ri javob!</b>
+          <p style="margin:6px 0 10px;font-size:13px">Yana bir bor o‘ylab ko‘ring va to‘g‘ri javobni tanlang.</p>
+          <button class="go" style="background:#A3343A;margin-top:0" onclick="resetRetryOptions('${m.id}')">Yana urinib ko‘rish ↺</button>
+        </div>
+      `;
+    }
+  }
+}
+
+function resetRetryOptions(mistakeId){
+  openRetryMistake(mistakeId);
+}
+
+function openManhaj(){
+  setActiveNav('manhaj');
+  setBottomNavVisible(true);
+  V(`<div class="ja-manhaj-page">
+    <div class="page-head">
+      <button class="back-btn" onclick="home()">← Bosh sahifa</button>
+      <div>
+        <h1 class="ar">المَنْهَجُ المَدْرَسِيُّ</h1>
+        <p>Manhaj — Arab tili darsliklari bo‘yicha lug‘at va iboralar</p>
+      </div>
+    </div>
+    
+    <div class="content-panel">
+      <div class="dashboard-kicker" style="color:#a17d43">LUG‘AT VA IBORALAR SINOVI</div>
+      <h2 style="font:500 25px Georgia,serif;margin:6px 0 8px">Darajangiz bo‘yicha sinov</h2>
+      <p style="font-size:12.5px;color:#82745e;line-height:1.75">Har bir darslikdagi arabcha kalima va iboralarni ma’nolari bilan moslang yoki barcha kitoblardan aralash test topshiring.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="go" style="flex:1;min-width:140px;margin-top:0" onclick="setup('ALL')">Aralash test topshirish ↗</button>
+        <button class="go" style="flex:1;min-width:140px;margin-top:0;background:#fff;color:#111d3b" onclick="openPractice('1B')">✦ O‘yla, izla, top rejimi</button>
+      </div>
+    </div>
+
+    <div class="dashboard-title">
+      <div>
+        <div class="small-kicker">KITOBLAR</div>
+        <h2>Kitobni tanlang</h2>
+      </div>
+    </div>
+
+    <div class="book-grid-modern">
+      <button class="book-tile" onclick="setup('1B')">
+        <strong>1B</strong>
+        <span>Boshlang‘ich</span>
+        <small>Manhaj · 1-kitob</small>
+      </button>
+      <button class="book-tile" onclick="setup('B2')">
+        <strong>B2</strong>
+        <span>O‘rta daraja</span>
+        <small>Manhaj · 2-kitob</small>
+      </button>
+      <button class="book-tile" onclick="setup('C1')">
+        <strong>C1</strong>
+        <span>Yuqori daraja</span>
+        <small>Manhaj · 3-kitob</small>
+      </button>
+      <button class="book-tile" onclick="setup('C2')">
+        <strong>C2</strong>
+        <span>Mukammal</span>
+        <small>Manhaj · 4-kitob</small>
+      </button>
+    </div>
+
+    <button class="rt" style="margin-top:14px" onclick="setup('ALL')">Barcha kitoblardan aralash test <span>↗</span></button>
+  </div>`);
+}
+
+function login(){
+  setBottomNavVisible(false);
+  V(`<section class="entry-screen"><video class="entry-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="./assets/videos/entry.mp4" type="video/mp4"></video><div class="entry-copy"><div class="entry-kicker">JASUR ARABIC · ARAB TILINI O‘RGANISHNING YANGI BOSQICHI</div><h1>Arab tilini<br><span>zavq bilan</span> o‘rganing.</h1><p>Bilimingizni sinang, so‘z boyligingizni kengaytiring va har bir bosqichda o‘zingizni kashf eting.</p></div><form class="entry-card" onsubmit="event.preventDefault();enterPlatform()"><span class="entry-label">XUSH KELIBSIZ</span><h2>Platformaga kirish</h2><p>Davom etish uchun ism va familiyangizni kiriting.</p><label class="field-label" for="entryName">Ism va familiya</label><input id="entryName" maxlength="40" autocomplete="name" placeholder="Masalan: Ali Valiyev" value="${esc(LS.ja_name||'')}" required><button class="entry-submit" type="submit">Platformaga kirish <span>→</span></button><div class="entry-foot"><b>JASUR ARABIC</b><span>Arab tilini o‘rganishning yangi bosqichi</span></div></form></section>`);
+}
+
+function enterPlatform(){
+  const n=$('#entryName').value.trim();
+  if(n.length<3){$('#entryName').focus();return}
+  LS.ja_name=n;
+  setBottomNavVisible(true);
+  home();
+}
 
 const MUFRODAT_VIDEO_DATA='./assets/videos/mufrodat.mp4';
 const HIKMAT_VIDEO_DATA='./assets/videos/hikmat.mp4';
@@ -254,41 +862,46 @@ function nahvVideoOn(){document.body.classList.add('nahv-video-active');let laye
 function nahvVideoOff(){document.body.classList.remove('nahv-video-active');const layer=document.getElementById('nahv-video-layer');if(layer)layer.remove();}
 
 function home(){
-V(`<section class="dashboard-hero" style="background-image:url('${HOME_SCENE}')"><div class="dashboard-copy"><div class="dashboard-kicker">JASUR ARABIC · ILMGA QADAM</div><h1>Arab tilini <em>puxta</em><br>o‘rganing.</h1><p>Bilimingizni sinang, nahv ilmini mustahkamlang va arabcha matnlarni mustaqil o‘zlashtiring.</p><div class="dashboard-actions"><button onclick="setup('1B')">Testni boshlash <span>↗</span></button><button class="secondary" onclick="openHikmatlar()">Hikmatlarni ko‘rish</button></div></div></section>
+setBottomNavVisible(true);
+setActiveNav('home');
+V(`<section class="dashboard-hero" style="background-image:url('${HOME_SCENE}')"><div class="dashboard-copy"><div class="dashboard-kicker">JASUR ARABIC · ARAB TILINI O‘RGANISHNING YANGI BOSQICHI</div><h1>Arab tilini <em>puxta</em><br>o‘rganing.</h1><p>Bilimingizni sinang, nahv ilmini mustahkamlang va arabcha matnlarni mustaqil o‘zlashtiring.</p><div class="dashboard-actions"><button onclick="setup('1B')">Testni boshlash <span>↗</span></button><button class="secondary" onclick="openHikmatlar()">Hikmatlarni ko‘rish</button></div></div></section>
 <div class="dashboard-title"><div><div class="small-kicker">O‘QUV MAYDONI</div><h2>O‘rganish yo‘nalishlari</h2><p>Har bir yo‘nalish o‘ziga xos muhit va dizaynda.</p></div></div>
 <div class="feature-grid ja-feature-grid">
-<button class="feature-card ja-feature-manhaj" onclick="setup('1B')"><video class="ja-card-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="${MUFRODAT_VIDEO_DATA}" type="video/mp4"></video><span class="ja-feature-art ja-art-manhaj" style="background-image:linear-gradient(90deg,#172b35aa,#172b3533),url('${HOME_SCENE}')">أَبْجَدِيَّة</span><span class="feature-tag">LUG‘AT VA IBORALAR</span><span class="feature-ar">المُفْرَدَاتُ</span><b>Manhaj testlari</b><small>1B, B2, C1 va C2 darajalari bo‘yicha so‘z va iboralar.</small><span class="card-arrow">↗</span></button>
+<button class="feature-card ja-feature-manhaj" onclick="openManhaj()"><video class="ja-card-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="${MUFRODAT_VIDEO_DATA}" type="video/mp4"></video><span class="ja-feature-art ja-art-manhaj" style="background-image:linear-gradient(90deg,#172b35aa,#172b3533),url('${HOME_SCENE}')">أَبْجَدِيَّة</span><span class="feature-tag">LUG‘AT VA IBORALAR</span><span class="feature-ar">المُفْرَدَاتُ</span><b>Manhaj testlari</b><small>1B, B2, C1 va C2 darajalari bo‘yicha so‘z va iboralar.</small><span class="card-arrow">↗</span></button>
 <button class="feature-card dark ja-feature-nahv" onclick="openNahv()"><video class="ja-card-bg-video ja-nahv-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="${NAHV_VIDEO_DATA}" type="video/mp4"></video><span class="ja-feature-art ja-art-nahv" style="background-image:linear-gradient(90deg,#102b3bcc,#102b3b55),url('${HIKMAT_DATA[16]&&HIKMAT_DATA[16].image||HOME_SCENE}')">النَّحْوُ</span><span class="feature-tag">NAHV TATBIQIY</span><span class="feature-ar">النَّحْوُ التَّطْبِيقِيُّ</span><b>Nahv mashqlari</b><small>Nahv qoidalarini savollar orqali mustahkamlang.</small><span class="card-arrow">↗</span></button>
 <button class="feature-card ja-feature-hikmat" onclick="openHikmatlar()"><video class="ja-card-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="${HIKMAT_VIDEO_DATA}" type="video/mp4"></video><span class="ja-feature-art ja-art-hikmat" style="background-image:linear-gradient(90deg,#38271fbb,#38271f44),url('${HIKMAT_DATA[0]&&HIKMAT_DATA[0].image||HOME_SCENE}')">حِكْمَة</span><span class="feature-tag">HIKMATLAR VA NASIHATLAR</span><span class="feature-ar">حِكَمٌ وَأَقْوَالٌ</span><b>Hikmatlar</b><small>Arabcha hikmatlar, nafis tarjimalar, lug‘at va iboralar.</small><span class="card-arrow">↗</span></button>
 <button class="feature-card ja-feature-text" onclick="openTextMastery()"><video class="ja-card-bg-video ja-text-card-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="${MATN_VIDEO_DATA}" type="video/mp4"></video><span class="ja-feature-art ja-art-text" style="background-image:linear-gradient(90deg,#173c46aa,#173c4633),url('${HIKMAT_DATA[8]&&HIKMAT_DATA[8].image||HOME_SCENE}')">التَّمَكُّنُ مِنَ النُّصُوصِ</span><span class="feature-tag">MUTOLAA VA YOZMA AMALIYOT</span><span class="feature-ar">النُّصُوصُ</span><b>Matnlarni o‘zlashtirish</b><small>Matnni anglang, jumla qoliplarini qo‘llang va mustaqil yozing.</small><span class="card-arrow">↗</span></button>
 </div>
 <div class="dashboard-title"><div><div class="small-kicker">KITOBLAR BO‘YICHA TEST</div><h2>Darajangizni tanlang</h2></div></div>
 <div class="book-grid-modern"><button class="book-tile" onclick="setup('1B')"><strong>1B</strong><span>Boshlang‘ich</span><small>Manhaj · 1-kitob</small></button><button class="book-tile" onclick="setup('B2')"><strong>B2</strong><span>O‘rta daraja</span><small>Manhaj · 2-kitob</small></button><button class="book-tile" onclick="setup('C1')"><strong>C1</strong><span>Yuqori daraja</span><small>Manhaj · 3-kitob</small></button><button class="book-tile" onclick="setup('C2')"><strong>C2</strong><span>Mukammal</span><small>Manhaj · 4-kitob</small></button></div>
-<button class="rt" onclick="setup('ALL')">Barcha kitoblardan aralash test <span>↗</span></button><div class="home-note" style="text-align:center;color:#9a8057;font-size:11px;margin:22px 0 0">JASUR ARABIC · ILM · TIL · TARAQQIYOT</div>`)}
+<button class="rt" onclick="setup('ALL')">Barcha kitoblardan aralash test <span>↗</span></button><div class="home-note" style="text-align:center;color:#9a8057;font-size:11px;margin:22px 0 0">JASUR ARABIC · ARAB TILINI O‘RGANISHNING YANGI BOSQICHI</div>`)}
 function openNahv(topic='all'){
+setBottomNavVisible(true);
+setActiveNav('nahv');
 const backBtn='<button class="back-btn" onclick="home()">← Bosh sahifa</button>';
 const topics=NAHV_TOPICS.map((x,i)=>`<button class="topic-card" onclick="startNahvTest('${x[0]}')"><span class="topic-no">${String(i+1).padStart(2,'0')}</span><span><b>${x[0]}</b><small>${x[1]}-savollar</small></span></button>`).join('');
-V(`<div class="ja-nahv-page"><div class="page-head">${backBtn}<div><h1 class="ar">النَّحْوُ التَّطْبِيقِيُّ</h1><p>Nahv Tatbiqiy · 846 ta savol uchun bo‘limlar</p></div></div><div class="content-panel"><div class="dashboard-kicker" style="color:#a17d43">GRAMMATIKA SINOVI</div><h2 style="font:500 26px Georgia,serif;margin:5px 0 8px">Nahv ilmini mustahkamlang</h2><p style="font-size:12px;color:#82745e;line-height:1.8">Mavzular bo‘yicha test ishlang yoki barcha bo‘limlardan aralash sinov topshiring. Har bir savolda to‘rtta javob varianti bo‘ladi.</p><button class="go" style="background:#fff;color:#111d3b" onclick="openMyNahvResults()">Shaxsiy natijalarim ↗</button><button class="go" onclick="startNahvTest('all')">Aralash testni boshlash ↗</button></div><div class="dashboard-title"><div><div class="small-kicker">MAVZULAR</div><h2>Bo‘limni tanlang</h2></div></div><div class="topic-grid">${topics}</div>${NAHV_QUESTIONS.length?'<p style="font-size:11px;color:#8a7658;margin-top:15px">Savollar bazasi: '+NAHV_QUESTIONS.length+' ta.</p>':'<div class="empty-state" style="margin-top:18px"><div class="empty-ar">٨٤٦</div><h3>Savollar bazasi hali yuklanmagan</h3><p>16 ta mavzu va 846 savol uchun tuzilma tayyor. Asl savol-javoblar tekshirilgach, to‘g‘ri javoblari va chalg‘ituvchi variantlari bilan test bazasiga joylanadi.</p></div>'}</div>`)
+V(`<div class="ja-nahv-page"><div class="page-head">${backBtn}<div><h1 class="ar">النَّحْوُ التَّطْبِيقِيُّ</h1><p>Nahv Tatbiqiy · 846 ta savol uchun bo‘limlar</p></div></div><div class="content-panel"><div class="dashboard-kicker" style="color:#a17d43">GRAMMATIKA SINOVI</div><h2 style="font:500 26px Georgia,serif;margin:5px 0 8px">Nahv ilmini mustahkamlang</h2><p style="font-size:12px;color:#82745e;line-height:1.8">Mavzular bo‘yicha test ishlang yoki barcha bo‘limlardan aralash sinov topshiring. Har bir savolda to‘rtta javob varianti bo‘ladi.</p><button class="go" style="background:#fff;color:#111d3b" onclick="openMyResults()">Shaxsiy natijalarim ↗</button><button class="go" onclick="startNahvTest('all')">Aralash testni boshlash ↗</button></div><div class="dashboard-title"><div><div class="small-kicker">MAVZULAR</div><h2>Bo‘limni tanlang</h2></div></div><div class="topic-grid">${topics}</div>${NAHV_QUESTIONS.length?'<p style="font-size:11px;color:#8a7658;margin-top:15px">Savollar bazasi: '+NAHV_QUESTIONS.length+' ta.</p>':'<div class="empty-state" style="margin-top:18px"><div class="empty-ar">٨٤٦</div><h3>Savollar bazasi hali yuklanmagan</h3><p>16 ta mavzu va 846 savol uchun tuzilma tayyor. Asl savol-javoblar tekshirilgach, to‘g‘ri javoblari va chalg‘ituvchi variantlari bilan test bazasiga joylanadi.</p></div>'}</div>`)
 }
 let nahvRun=null;
 function startNahvTest(topic){let pool=NAHV_QUESTIONS.filter(q=>topic==='all'||q.topic===topic);if(!pool.length){openNahv();return}nahvRun={topic,items:mix(pool).slice(0,20),i:0,good:0,miss:[],startedAt:Date.now()};renderNahvQ()}
 function renderNahvQ(){const q=nahvRun.items[nahvRun.i];V(`<div class="top"><button class="back-btn" onclick="openNahv()">← Chiqish</button><span>${nahvRun.i+1} / ${nahvRun.items.length}</span><span class="pts">${nahvRun.good*10} ball</span></div><div class="q" style="font-size:21px;line-height:1.7">${esc(q.q)}</div>${q.options.map((o,i)=>`<button class="opt" onclick="answerNahv(${i})"><i>${i+1}</i><span>${esc(o)}</span></button>`).join('')}`)}
-function answerNahv(i){const q=nahvRun.items[nahvRun.i];audio();i===q.answer?snd([[660,0,.15],[880,.12,.15],[1320,.24,.35]],'sine'):snd([[392,0,.2],[262,.2,.45]],'square');document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('ok');else if(j===i)b.classList.add('no')});if(i===q.answer)nahvRun.good++;else nahvRun.miss.push(q);const ex=q.explanation?`<p style="font-size:12px;color:#76684f;margin-top:12px">${esc(q.explanation)}</p>`:'';$('#v').insertAdjacentHTML('beforeend',`<div class="content-panel">${i===q.answer?'To‘g‘ri javob!':'To‘g‘ri javob: '+esc(q.options[q.answer])}${ex}<button class="go" onclick="nextNahv()">${nahvRun.i+1===nahvRun.items.length?'Natijani ko‘rish':'Keyingi savol'} →</button></div>`)}
-async function nextNahv(){if(++nahvRun.i<nahvRun.items.length){renderNahvQ();return}const r=nahvRun;const seconds=Math.max(0,Math.round((Date.now()-r.startedAt)/1000));const questionNumbers=r.items.map(q=>Number(q.id??q.no??q.question_no)).filter(Number.isInteger);const record={name:LS.ja_name||'',topic:r.topic,correct:r.good,total:r.items.length,seconds,questionNumbers,createdAt:new Date().toISOString()};let savedOnline=false;try{const history=JSON.parse(LS.ja_nahv_history||'[]');LS.ja_nahv_history=JSON.stringify([record,...history].slice(0,100))}catch(e){}if(db){try{const {error}=await db.rpc('save_nahv_attempt',{p_token:token,p_name:LS.ja_name||'',p_topic:String(r.topic||'all'),p_question_numbers:questionNumbers,p_correct:r.good,p_total:r.items.length,p_seconds:seconds});if(!error)savedOnline=true}catch(e){}}V(`<div class="res"><small>Nahv Tatbiqiy · Natijangiz</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><p style="text-align:center;color:#82745e;font-size:12px;margin:10px 0">${savedOnline?'Natija shaxsiy hisobingizga saqlandi.':'Natija ushbu qurilmada shaxsiy saqlandi.'}</p><button class="go" onclick="startNahvTest('all')">Qayta test ishlash</button><button class="go" style="background:#fff;color:#111d3b" onclick="openNahv()">Mavzular ro‘yxati</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span>${esc(q.q)}</span></div>`).join(''):''}`)}
-async function openMyNahvResults(){
-  V(`<div class="page-head"><button class="back-btn" onclick="openNahv()">← Nahv bo‘limi</button><div><h1>Natijalarim</h1><p>Faqat sizning shaxsiy Nahv natijalaringiz</p></div></div><div class="content-panel"><p style="color:#82745e;font-size:12px">Shaxsiy natijalar yuklanmoqda…</p></div>`);
-  let rows=[];
-  if(db){
-    try{const {data,error}=await db.rpc('get_my_nahv_attempts',{p_token:token});if(error)throw error;rows=Array.isArray(data)?data:[];}
-    catch(e){V(`<div class="page-head"><button class="back-btn" onclick="openNahv()">← Nahv bo‘limi</button><div><h1>Natijalarim</h1><p>Shaxsiy hisob</p></div></div><div class="content-panel"><p>Onlayn natijalarni yuklab bo‘lmadi. Supabase ulanishini tekshirish kerak.</p></div>`);return;}
-  }else{
-    try{rows=JSON.parse(LS.ja_nahv_history||'[]').filter(x=>(x.name||'')===(LS.ja_name||''));}catch(e){rows=[];}
-  }
-  const cards=rows.map((x)=>{const correct=Number(x.correct)||0,total=Number(x.total)||0,when=x.created_at||x.createdAt||'';const date=when?new Date(when).toLocaleString('uz-UZ'):'—';const topic=String(x.topic_id||x.topic||'all');return `<article class="content-panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b>${esc(topic==='all'?'Aralash test':topic)}</b><strong style="color:#a17d43">${correct*10} ball</strong></div><p style="margin:8px 0 0;color:#82745e;font-size:12px">${correct} / ${total} to‘g‘ri javob · ${date}</p></article>`}).join('');
-  V(`<div class="page-head"><button class="back-btn" onclick="openNahv()">← Nahv bo‘limi</button><div><h1>Natijalarim</h1><p>Faqat sizning shaxsiy Nahv natijalaringiz</p></div></div>${cards||'<div class="empty-state"><div class="empty-ar">نَتَائِجِي</div><h3>Hozircha natija yo‘q</h3><p>Test ishlaganingizdan keyin natijalaringiz shu yerda ko‘rinadi.</p></div>'}`);
-}
+function answerNahv(i){const q=nahvRun.items[nahvRun.i];audio();i===q.answer?snd([[660,0,.15],[880,.12,.15],[1320,.24,.35]],'sine'):snd([[392,0,.2],[262,.2,.45]],'square');document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('ok');else if(j===i)b.classList.add('no')});if(i===q.answer){nahvRun.good++}else{nahvRun.miss.push(q);recordMistake({section:'Nahv',topic:q.topic||nahvRun.topic||'Nahv',prompt:q.q,ar_prompt:false,options:q.options,answer:q.answer,explanation:q.explanation||''})}const ex=q.explanation?`<p style="font-size:12px;color:#76684f;margin-top:12px">${esc(q.explanation)}</p>`:'';$('#v').insertAdjacentHTML('beforeend',`<div class="content-panel">${i===q.answer?'To‘g‘ri javob!':'To‘g‘ri javob: '+esc(q.options[q.answer])}${ex}<button class="go" onclick="nextNahv()">${nahvRun.i+1===nahvRun.items.length?'Natijani ko‘rish':'Keyingi savol'} →</button></div>`)}
+async function nextNahv(){if(++nahvRun.i<nahvRun.items.length){renderNahvQ();return}const r=nahvRun;const seconds=Math.max(0,Math.round((Date.now()-r.startedAt)/1000));const questionNumbers=r.items.map(q=>Number(q.id??q.no??q.question_no)).filter(Number.isInteger);const record={name:LS.ja_name||'',topic:r.topic,correct:r.good,total:r.items.length,seconds,questionNumbers,createdAt:new Date().toISOString()};let savedOnline=false;try{const history=JSON.parse(LS.ja_nahv_history||'[]');LS.ja_nahv_history=JSON.stringify([record,...history].slice(0,100))}catch(e){}if(db){try{const {error}=await db.rpc('save_nahv_attempt',{p_token:token,p_name:LS.ja_name||'',p_topic:String(r.topic||'all'),p_question_numbers:questionNumbers,p_correct:r.good,p_total:r.items.length,p_seconds:seconds});if(!error)savedOnline=true}catch(e){}}
+recordTestAttempt({
+  section:'Nahv',
+  topic:r.topic==='all'?'Aralash test':r.topic,
+  good:r.good,
+  total:r.items.length,
+  score:r.good*10,
+  seconds,
+  mistakes:r.miss.map(q=>({section:'Nahv',topic:q.topic||r.topic,prompt:q.q,ar_prompt:false,options:q.options,answer:q.answer,explanation:q.explanation||''}))
+});
+V(`<div class="res"><small>Nahv Tatbiqiy · Natijangiz</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><p style="text-align:center;color:#82745e;font-size:12px;margin:10px 0">${savedOnline?'Natija shaxsiy hisobingizga saqlandi.':'Natija ushbu qurilmada shaxsiy saqlandi.'}</p><button class="go" onclick="startNahvTest('all')">Qayta test ishlash</button><button class="go" style="background:#fff;color:#111d3b" onclick="openNahv()">Mavzular ro‘yxati</button><button class="go" style="background:#17384E;color:#FAF3E0;margin-top:8px" onclick="openMyResults()">Shaxsiy natijalarim ↗</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span>${esc(q.q)}</span></div>`).join(''):''}`)}
+async function openMyNahvResults(){openMyResults()}
 async function shareHikmat(index){const h=HIKMAT_DATA[index];if(!h)return;const message=`${h.ar}\n${h.uz}\n\nJasur Arabic — arab tilini o‘rganamiz.\nTelegram kanal: https://t.me/jasur_arabic`;try{if(navigator.share){await navigator.share({title:'Jasur Arabic — hikmat',text:message});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);alert('Hikmat matni nusxalandi. Endi Telegram orqali do‘stingizga yuborishingiz mumkin.');}else{window.prompt('Hikmatni nusxalash uchun:',message);}}catch(e){if(e&&e.name!=='AbortError')alert('Ulashishda muammo yuz berdi. Qayta urinib ko‘ring.');}}
 function openHikmatlar(tab='hikmat'){
+setBottomNavVisible(true);
+setActiveNav('hikmatlar');
 const backBtn='<button class="back-btn" onclick="home()">← Bosh sahifa</button>';
 const tabs=[['hikmat','Hikmatlar'],['lugat','Lug‘at'],['ibora','Iboralar'],['test','Yodlash testi']];
 const tabHtml=tabs.map(([k,v])=>`<button class="${tab===k?'active':''}" onclick="openHikmatlar('${k}')">${v}</button>`).join('');
@@ -301,9 +914,23 @@ V(`<div class="ja-hikmat-page"><div class="page-head">${backBtn}<div><h1 class="
 let hikmatRun=null;
 function runHikmatQuiz(mode){let pool=[];if(mode==='word'||mode==='mix')pool.push(...HIKMAT_DATA.flatMap(h=>(h.words||[]).map(x=>({prompt:x.ar,correct:x.uz,kind:'word'}))));if(mode==='phrase'||mode==='mix')pool.push(...HIKMAT_DATA.flatMap(h=>(h.phrases||[]).map(x=>({prompt:x.ar,correct:x.uz,kind:'phrase'}))));if(mode==='hikmat'||mode==='mix')pool.push(...HIKMAT_DATA.map(h=>({prompt:h.ar,correct:h.uz,kind:'hikmat'})));if(mode==='continue'||mode==='mix')pool.push(...HIKMAT_DATA.map(h=>{const w=String(h.ar||'').trim().split(/\s+/);const cut=Math.max(1,Math.ceil(w.length/2));return{prompt:w.slice(0,cut).join(' ')+' …',correct:w.slice(cut).join(' '),kind:'continue'}}).filter(x=>x.correct));if(!pool.length){openHikmatlar('test');return}pool=pool.filter(x=>x.correct);const all=[...new Set(pool.map(x=>x.correct))];hikmatRun={items:mix(pool).slice(0,20).map(x=>({...x,options:mix([x.correct,...mix(all.filter(y=>y!==x.correct)).slice(0,3)])})),i:0,good:0,miss:[]};renderHikmatQ()}
 function renderHikmatQ(){const q=hikmatRun.items[hikmatRun.i];V(`<div class="top"><button class="back-btn" onclick="openHikmatlar('test')">← Chiqish</button><span>${hikmatRun.i+1} / ${hikmatRun.items.length}</span><span class="pts">${hikmatRun.good*10} ball</span></div><div class="q ar" style="font-size:28px;line-height:1.9">${esc(q.prompt)}</div>${q.options.map((o,i)=>`<button class="opt" onclick="answerHikmat(${i})"><i>${i+1}</i><span>${esc(o)}</span></button>`).join('')}`)}
-function answerHikmat(i){const q=hikmatRun.items[hikmatRun.i];document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.correct)b.classList.add('ok');else if(j===i)b.classList.add('no')});if(q.options[i]===q.correct)hikmatRun.good++;else hikmatRun.miss.push(q);$('#v').insertAdjacentHTML('beforeend',`<div class="content-panel">${q.options[i]===q.correct?'Barakalla, to‘g‘ri!':'To‘g‘ri javob: '+esc(q.correct)}<button class="go" onclick="nextHikmat()">${hikmatRun.i+1===hikmatRun.items.length?'Natijani ko‘rish':'Keyingi savol'} →</button></div>`)}
-function nextHikmat(){if(++hikmatRun.i<hikmatRun.items.length)renderHikmatQ();else{const r=hikmatRun;V(`<div class="res"><small>Hikmatlarni yodlash testi</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><button class="go" onclick="runHikmatQuiz('mix')">Yana test ishlash</button><button class="go" style="background:#fff;color:#111d3b" onclick="openHikmatlar()">Hikmatlarga qaytish</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span class="ar">${esc(q.prompt)}</span><span>${esc(q.correct)}</span></div>`).join(''):''}`)}}
-function setup(b){V(`<div class="setup-top">${back}<span class="count-tag">JASUR ARABIC</span></div><section class="setup-hero ja-manhaj-hero"><span class="eyebrow muted">TAYYORGARLIK</span><h1>${label(b)}</h1><p>Ismingizni kiriting va sinov turini tanlang.</p></section><label class="field-label" for="nm">Ism va familiya</label><input id="nm" maxlength="40" placeholder="Ismingizni yozing..." value="${esc(LS.ja_name||'')}"><div class="section-head test-head"><div><span class="eyebrow muted">TEST FORMATI</span><h2>Qanday sinov?</h2></div></div><div class="test-types">${['Lug‘at testi','Iboralar testi','Aralash test'].map((t,i)=>`<button class="test-type" onclick="begin('${b}',${i})"><span class="type-icon">${['Aa','✧','⇄'][i]}</span><span><b>${t}</b><small>${['So‘zlarning tarjimasini toping','Iboralarni ma’nosi bilan moslang','Har ikki turdagi savollar'][i]}</small></span><span class="type-arrow">→</span></button>`).join('')}</div>${b!='ALL'?'<button class="practice-link" onclick="openPractice(\''+b+'\')">✦ O‘yla, izla, top — mashq rejimi</button>':''}`)}
+function answerHikmat(i){const q=hikmatRun.items[hikmatRun.i];document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.correct)b.classList.add('ok');else if(j===i)b.classList.add('no')});if(q.options[i]===q.correct){hikmatRun.good++}else{hikmatRun.miss.push(q);recordMistake({section:'Hikmatlar',topic:'Hikmatlar ('+(q.kind||'yodlash')+')',prompt:q.prompt,ar_prompt:true,options:q.options,answer:q.options.indexOf(q.correct),correctAnswerText:q.correct})}
+$('#v').insertAdjacentHTML('beforeend',`<div class="content-panel">${q.options[i]===q.correct?'Barakalla, to‘g‘ri!':'To‘g‘ri javob: '+esc(q.correct)}<button class="go" onclick="nextHikmat()">${hikmatRun.i+1===hikmatRun.items.length?'Natijani ko‘rish':'Keyingi savol'} →</button></div>`)}
+function nextHikmat(){if(++hikmatRun.i<hikmatRun.items.length)renderHikmatQ();else{const r=hikmatRun;
+recordTestAttempt({
+  section:'Hikmatlar',
+  topic:'Hikmatlar testi',
+  good:r.good,
+  total:r.items.length,
+  score:r.good*10,
+  seconds:0,
+  mistakes:r.miss.map(q=>({section:'Hikmatlar',topic:'Hikmatlar',prompt:q.prompt,ar_prompt:true,options:q.options,answer:q.options.indexOf(q.correct),correctAnswerText:q.correct}))
+});
+V(`<div class="res"><small>Hikmatlarni yodlash testi</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><button class="go" onclick="runHikmatQuiz('mix')">Yana test ishlash</button><button class="go" style="background:#fff;color:#111d3b" onclick="openHikmatlar()">Hikmatlarga qaytish</button><button class="go" style="background:#17384E;color:#FAF3E0;margin-top:8px" onclick="openMyResults()">Shaxsiy natijalarim ↗</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span class="ar">${esc(q.prompt)}</span><span>${esc(q.correct)}</span></div>`).join(''):''}`)}}
+function setup(b){
+setBottomNavVisible(true);
+setActiveNav('manhaj');
+V(`<div class="setup-top">${back}<span class="count-tag">JASUR ARABIC</span></div><section class="setup-hero ja-manhaj-hero"><span class="eyebrow muted">TAYYORGARLIK</span><h1>${label(b)}</h1><p>Ismingizni kiriting va sinov turini tanlang.</p></section><label class="field-label" for="nm">Ism va familiya</label><input id="nm" maxlength="40" placeholder="Ismingizni yozing..." value="${esc(LS.ja_name||'')}"><div class="section-head test-head"><div><span class="eyebrow muted">TEST FORMATI</span><h2>Qanday sinov?</h2></div></div><div class="test-types">${['Lug‘at testi','Iboralar testi','Aralash test'].map((t,i)=>`<button class="test-type" onclick="begin('${b}',${i})"><span class="type-icon">${['Aa','✧','⇄'][i]}</span><span><b>${t}</b><small>${['So‘zlarning tarjimasini toping','Iboralarni ma’nosi bilan moslang','Har ikki turdagi savollar'][i]}</small></span><span class="type-arrow">→</span></button>`).join('')}</div>${b!='ALL'?'<button class="practice-link" onclick="openPractice(\''+b+'\')">✦ O‘yla, izla, top — mashq rejimi</button>':''}`)}
 async function begin(b,k){const name=$('#nm').value.trim();if(name.length<2){$('#nm').focus();return}audio();LS.ja_name=name;
 try{T={id:await rpc('start_test',{p_name:name,p_token:token,p_book:b,p_kind:k}),book:b,good:0};nextQ()}catch(e){fail(e)}}
 async function nextQ(){try{const x=await rpc('next_question',{p_attempt:T.id,p_token:token});if(x.done)return result(x);
@@ -375,7 +1002,24 @@ finish=()=>{if(TM){tmRecord('game',good,Q.length,miss);tmStop()}O.finish()};
 result=r=>{if(TM){tmRecord('manhaj',r.good,r.total,[]);tmStop()}O.result(r)};
 localRpc=(f,p)=>{if(f=='finish_test'){if(A.pos<A.qs.length){A.pos=A.qs.length;const d=DBL(),key=A.name.toLowerCase(),r=d[key]||{name:A.name,good:0,total:0,ms:0,tests:0};A.ms+=Date.now()-TM.start-A.ms;r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[key]=r;LS.ja_res=JSON.stringify(d)}return 1}return O.localRpc(f,p)};
 rpc=async(f,a)=>{const r=await O.rpc(f,a);if(f=='submit_answer'&&TM){TM.qend=0;tmSave()}return r};
-for(const name of ['home','openNahv','openHikmatlar','setup','practice','login']){const f=window[name];window[name]=(...a)=>{if(TM&&!tmInside)tmStop();return f(...a)}}
+Object.assign(window, {
+  setBottomNavVisible,
+  setActiveNav,
+  navGo,
+  openManhaj,
+  openMyResults,
+  openRetryMistake,
+  submitRetryAnswer,
+  resetRetryOptions,
+  getStudentName,
+  getTestHistory,
+  saveTestHistory,
+  getMistakesBank,
+  saveMistakesBank,
+  recordMistake,
+  recordTestAttempt
+});
+for(const name of ['home','openManhaj','openNahv','openHikmatlar','openMyResults','setup','practice','login']){const f=window[name];if(f)window[name]=(...a)=>{if(TM&&!tmInside)tmStop();return f(...a)}}
 document.addEventListener('visibilitychange',tmUpdate);
 /* ===== Test yakunidagi rag'batlantiruvchi iboralar ===== */
 const PHRASES={
