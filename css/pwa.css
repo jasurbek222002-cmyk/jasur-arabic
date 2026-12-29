@@ -1,0 +1,203 @@
+/* === PWA Install Bar, Offline Indicator & Cross-Device Polish === */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth button & card touch feel on Android / iOS / PC */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Subtle bottom/floating install banner (shown only when installable) */
+.ja-install-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  transform: translateX(-50%) translateY(120%);
+  width: min(calc(100% - 24px), 460px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #111d3b 0%, #19305c 100%);
+  color: #f6eedf;
+  border: 1px solid rgba(215, 183, 121, 0.45);
+  box-shadow: 0 14px 36px rgba(6, 12, 28, 0.42);
+  z-index: 950;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.ja-install-bar.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ja-install-bar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.ja-install-bar .ja-install-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.ja-install-bar .ja-install-text b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f5d89e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ja-install-bar .ja-install-text small {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(241, 238, 229, 0.85);
+}
+
+.ja-install-bar .ja-install-btn {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #f0cf8c, #d4ac5f);
+  color: #111d3b;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ja-install-bar .ja-install-btn:hover {
+  filter: brightness(1.06);
+}
+
+.ja-install-bar .ja-install-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Header subtle install trigger for PC / Android browsers */
+.ja-header-install {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(197, 166, 106, 0.65);
+  background: linear-gradient(135deg, #111d3b, #1a3361);
+  color: #f3d9a5;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ja-header-install.is-ready {
+  display: inline-flex;
+}
+
+/* Compact offline / update status toast */
+.ja-toast {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-150%);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #111d3b;
+  color: #f6eedf;
+  border: 1px solid rgba(215, 183, 121, 0.5);
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 980;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease;
+  font-family: Manrope, system-ui, sans-serif;
+  max-width: calc(100% - 24px);
+}
+
+.ja-toast.is-visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.ja-toast button {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  border: none;
+  background: #e2be76;
+  color: #111d3b;
+  cursor: pointer;
+}
+
+/* Clean spacing for very narrow phones (360px - 420px) */
+@media (max-width: 480px) {
+  .back-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 9px 13px !important;
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 440px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .ja-header-install {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .ja-install-bar {
+    gap: 9px;
+    padding: 10px;
+  }
+  .ja-install-bar .ja-install-btn {
+    padding: 8px 11px;
+    font-size: 11.5px;
+  }
+}
+
+/* Desktop polish: slightly wider comfortable reading container? Keep app's exact crisp layout */
+@media (min-width: 900px) {
+  header {
+    gap: 14px;
+  }
+}

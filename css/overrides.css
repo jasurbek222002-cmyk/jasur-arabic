@@ -1,0 +1,140 @@
+/* === Contrast, theme & motion overrides === */
+/* Kirish oynasi: matn kontrastini aniq saqlash */
+#v .entry-card{position:relative;z-index:70!important;color:#17233f!important;background:linear-gradient(145deg,rgba(255,252,245,.985),rgba(246,239,225,.975))!important}
+#v .entry-card .entry-label{color:#806039!important}
+#v .entry-card h2{color:#14213d!important;opacity:1!important;text-shadow:none!important}
+#v .entry-card p{color:#625b52!important;opacity:1!important}
+#v .entry-card .field-label{color:#6f5837!important;opacity:1!important}
+#v .entry-card input{color:#17233f!important;background:#fff!important;opacity:1!important}
+#v .entry-card input::placeholder{color:#77736c!important;opacity:1!important}
+#v .entry-card .entry-foot{color:#776b58!important;opacity:1!important}
+#v .entry-card .entry-foot b{color:#896a39!important}
+#v .entry-copy{z-index:70!important}
+/* Zarrachalar kontent va yozuvlar ustini yopmasin */
+#ja-gold-dust{z-index:2!important}
+#v{position:relative;z-index:3}
+/* Tungi rejimda ham kirish kartasi och rangda, yozuvlari to‘q qoladi */
+html[data-ja-theme="dark"] #v .entry-card{background:linear-gradient(145deg,#fffdf7,#f3ead9)!important;color:#17233f!important;border-color:#d4b578!important}
+html[data-ja-theme="dark"] #v .entry-card h2{color:#14213d!important}
+html[data-ja-theme="dark"] #v .entry-card p{color:#625b52!important}
+html[data-ja-theme="dark"] #v .entry-card .entry-label,html[data-ja-theme="dark"] #v .entry-card .field-label{color:#806039!important}
+html[data-ja-theme="dark"] #v .entry-card input{background:#fff!important;color:#17233f!important;border-color:#d9c9aa!important}
+html[data-ja-theme="dark"] #v .entry-card input::placeholder{color:#77736c!important}
+html[data-ja-theme="dark"] #v .entry-card .entry-foot{color:#776b58!important}
+
+
+/* Jasur Arabic — yakuniy ikki rejimli kontrast va sahifalar uyg'unligi */
+/* Yorug' rejim: ichki modullar ham asl och palitraga qaytadi. */
+html[data-ja-theme="light"] #v .jtm-wrap{color:#17243b!important;--jtm-ink:#17243b;--jtm-muted:#687486;--jtm-line:#e2e7eb;--jtm-paper:#fbfaf7;--jtm-gold:#a8793f;--jtm-teal:#1e776e}
+html[data-ja-theme="light"] #v .jtm-wrap :is(h1,h2,h3,p,span,small,b,strong,label,li,div){text-shadow:none}
+html[data-ja-theme="light"] #v .jtm-section-title h2,
+html[data-ja-theme="light"] #v .jtm-lesson-copy b,
+html[data-ja-theme="light"] #v .jtm-pattern,
+html[data-ja-theme="light"] #v .jtm-count{color:#17243b!important}
+html[data-ja-theme="light"] #v .jtm-section-title p,
+html[data-ja-theme="light"] #v .jtm-lesson-copy small,
+html[data-ja-theme="light"] #v .jtm-text-paper p,
+html[data-ja-theme="light"] #v .jtm-stat small,
+html[data-ja-theme="light"] #v .jtm-meaning,
+html[data-ja-theme="light"] #v .jtm-empty{color:#687486!important}
+html[data-ja-theme="light"] #v .jtm-card,
+html[data-ja-theme="light"] #v .jtm-lesson,
+html[data-ja-theme="light"] #v .jtm-pattern,
+html[data-ja-theme="light"] #v .jtm-draft,
+html[data-ja-theme="light"] #v .jtm-feedback{background:#fff!important;color:#17243b!important;border-color:#e2e7eb!important}
+html[data-ja-theme="light"] #v .jtm-stat{background:#f1f4f5!important}
+html[data-ja-theme="light"] #v .jtm-stat b{color:#1d655f!important}
+html[data-ja-theme="light"] #v .jtm-stat small{color:#657181!important}
+html[data-ja-theme="light"] #v .jtm-text-paper{background:linear-gradient(145deg,#fbf8f0,#f2f4ef)!important;border-color:#e9e2d3!important}
+html[data-ja-theme="light"] #v .jtm-text-ar{color:#17243b!important}
+html[data-ja-theme="light"] #v .jtm-note{background:#fbf6ed!important;color:#75634d!important}
+html[data-ja-theme="light"] #v .jtm-step-pill{background:#eaf4f1!important;color:#1d6a63!important}
+html[data-ja-theme="light"] #v .jtm-primary{background:#1c665f!important;color:#fff!important;border-color:#1c665f!important}
+html[data-ja-theme="light"] #v .jtm-secondary{background:#fff!important;color:#26374f!important;border-color:#e3e7ec!important}
+html[data-ja-theme="light"] #v .page-head{color:#f7f3e9!important}
+html[data-ja-theme="light"] #v .page-head :is(h1,h2,p,small){color:inherit}
+html[data-ja-theme="light"] #v .content-panel,
+html[data-ja-theme="light"] #v .topic-card{color:#17243b}
+html[data-ja-theme="light"] #v .stat-card :is(span,small,p),
+html[data-ja-theme="light"] #v .stat-card .muted{color:#687486!important}
+
+/* Tungi rejim: barcha maxsus modullar, statistikalar, matn maydonlari va kartalar. */
+html[data-ja-theme="dark"] #v .jtm-wrap{color:#f2eadb!important;--jtm-ink:#f2eadb;--jtm-muted:#bdc8d6;--jtm-line:#354763;--jtm-paper:#14233a;--jtm-gold:#e0bd79;--jtm-teal:#75c8b8}
+html[data-ja-theme="dark"] #v .jtm-wrap :is(h1,h2,h3,p,span,small,b,strong,label,li){color:inherit}
+html[data-ja-theme="dark"] #v .jtm-section-title h2,
+html[data-ja-theme="dark"] #v .jtm-lesson-copy b,
+html[data-ja-theme="dark"] #v .jtm-pattern,
+html[data-ja-theme="dark"] #v .jtm-count{color:#f2eadb!important}
+html[data-ja-theme="dark"] #v .jtm-section-title p,
+html[data-ja-theme="dark"] #v .jtm-lesson-copy small,
+html[data-ja-theme="dark"] #v .jtm-text-paper p,
+html[data-ja-theme="dark"] #v .jtm-stat small,
+html[data-ja-theme="dark"] #v .jtm-meaning,
+html[data-ja-theme="dark"] #v .jtm-empty{color:#bdc8d6!important}
+html[data-ja-theme="dark"] #v .jtm-card,
+html[data-ja-theme="dark"] #v .jtm-lesson,
+html[data-ja-theme="dark"] #v .jtm-pattern,
+html[data-ja-theme="dark"] #v .jtm-draft,
+html[data-ja-theme="dark"] #v .jtm-feedback{background:linear-gradient(145deg,#14233a,#1a2c45)!important;color:#f2eadb!important;border-color:#354763!important;box-shadow:0 8px 22px #0003!important}
+html[data-ja-theme="dark"] #v .jtm-stat{background:#1b304c!important;border:1px solid #354763!important}
+html[data-ja-theme="dark"] #v .jtm-stat b{color:#8bd2c4!important}
+html[data-ja-theme="dark"] #v .jtm-stat small{color:#c0c9d5!important}
+html[data-ja-theme="dark"] #v .jtm-text-paper{background:linear-gradient(145deg,#172941,#1b3045)!important;border-color:#3a506b!important}
+html[data-ja-theme="dark"] #v .jtm-text-ar{color:#f4e5c5!important}
+html[data-ja-theme="dark"] #v .jtm-note{background:#2b2b31!important;color:#ead7b3!important;border-color:#d4b578!important}
+html[data-ja-theme="dark"] #v .jtm-step-pill{background:#24483f!important;color:#a8e2d5!important}
+html[data-ja-theme="dark"] #v .jtm-primary{background:linear-gradient(135deg,#b58b4d,#dfc17f)!important;color:#101b2e!important;border-color:#dfc17f!important}
+html[data-ja-theme="dark"] #v .jtm-secondary{background:#1b304c!important;color:#f2eadb!important;border-color:#405675!important}
+html[data-ja-theme="dark"] #v .jtm-back{background:#1b304c!important;color:#f2eadb!important;border-color:#405675!important}
+html[data-ja-theme="dark"] #v .jtm-lesson-icon{background:linear-gradient(145deg,#34445a,#26394f)!important;color:#f1d9a6!important}
+html[data-ja-theme="dark"] #v .jtm-arrow{color:#8bd2c4!important}
+html[data-ja-theme="dark"] #v .jtm-field input,
+html[data-ja-theme="dark"] #v .jtm-field textarea,
+html[data-ja-theme="dark"] #v .jtm-draft input,
+html[data-ja-theme="dark"] #v .jtm-draft textarea{background:#0e1b2f!important;color:#f2eadb!important;border-color:#405675!important}
+html[data-ja-theme="dark"] #v .jtm-field :is(label,small),
+html[data-ja-theme="dark"] #v .jtm-status{color:#c0c9d5!important}
+html[data-ja-theme="dark"] #v .jtm-home-card{background:#14233a!important;color:#f2eadb!important;border-color:#354763!important}
+html[data-ja-theme="dark"] #v .jtm-home-copy :is(h2,p,small){color:#f2eadb!important}
+html[data-ja-theme="dark"] #v .jtm-home-copy small{color:#c0c9d5!important}
+
+/* Boshqa bo'limlarning ichki sahifalari: sarlavha, kartalar, tablar va natijalar. */
+html[data-ja-theme="dark"] #v :is(.ja-nahv-page,.ja-hikmat-page,.ja-manhaj-hero){color:#f2eadb!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .content-panel,
+html[data-ja-theme="dark"] #v .ja-nahv-page .topic-card,
+html[data-ja-theme="dark"] #v .ja-hikmat-page .content-panel,
+html[data-ja-theme="dark"] #v .ja-hikmat-page article.content-panel,
+html[data-ja-theme="dark"] #v .ja-manhaj-hero+.content-panel{background:linear-gradient(145deg,#14233a,#1a2c45)!important;color:#f2eadb!important;border-color:#354763!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .content-panel :is(h1,h2,h3,p,small,label,span),
+html[data-ja-theme="dark"] #v .ja-nahv-page .topic-card :is(h1,h2,h3,p,small,label,span),
+html[data-ja-theme="dark"] #v .ja-hikmat-page .content-panel :is(h1,h2,h3,p,small,label,span){color:#f2eadb!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .page-head,
+html[data-ja-theme="dark"] #v .ja-hikmat-page .page-head{color:#f7efdf!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .tab-row button,
+html[data-ja-theme="dark"] #v .ja-hikmat-page .tab-row button{background:#1b304c!important;color:#f2eadb!important;border-color:#405675!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .tab-row button.active,
+html[data-ja-theme="dark"] #v .ja-hikmat-page .tab-row button.active{background:linear-gradient(135deg,#b58b4d,#dfc17f)!important;color:#101b2e!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page .muted,
+html[data-ja-theme="dark"] #v .ja-hikmat-page .muted{color:#bdc8d6!important}
+html[data-ja-theme="dark"] #v .ja-nahv-page input,
+html[data-ja-theme="dark"] #v .ja-nahv-page textarea,
+html[data-ja-theme="dark"] #v .ja-hikmat-page input,
+html[data-ja-theme="dark"] #v .ja-hikmat-page textarea{background:#0e1b2f!important;color:#f2eadb!important;border-color:#405675!important}
+html[data-ja-theme="dark"] #v .stat-card,
+html[data-ja-theme="dark"] #v .info-card,
+html[data-ja-theme="dark"] #v .content-card,
+html[data-ja-theme="dark"] #v .panel,
+html[data-ja-theme="dark"] #v .tile,
+html[data-ja-theme="dark"] #v .quote-card{background:#14233a!important;color:#f2eadb!important;border-color:#354763!important}
+html[data-ja-theme="dark"] #v .stat-card :is(b,strong,span,small,p),
+html[data-ja-theme="dark"] #v .info-card :is(b,strong,span,small,p),
+html[data-ja-theme="dark"] #v .content-card :is(b,strong,span,small,p){color:#f2eadb!important}
+html[data-ja-theme="dark"] #v .stat-card small,
+html[data-ja-theme="dark"] #v .info-card small{color:#bdc8d6!important}
+
+/* Yorug' rejimdagi statistik raqamlar va izohlar kontrasti. */
+html[data-ja-theme="light"] #v .jtm-stat small,
+html[data-ja-theme="light"] #v .stat-card small,
+html[data-ja-theme="light"] #v .stat-card p,
+html[data-ja-theme="light"] #v .stat-card span{color:#687486!important;opacity:1!important}
+html[data-ja-theme="light"] #v .jtm-stat b{color:#1d655f!important;opacity:1!important}
