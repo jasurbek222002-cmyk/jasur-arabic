@@ -287,130 +287,28 @@ function navGo(target){
 }
 
 function getStudentName(){
-  return (LS.ja_name||'').trim()||'Jasur Alijon';
+  return (LS.ja_name||'').trim()||'Talaba';
 }
 function getTestHistory(){
-  try{return JSON.parse(LS.ja_tests_history||'[]')}catch(e){return []}
+  try{
+    const list=JSON.parse(LS.ja_tests_history||'[]');
+    return Array.isArray(list)?list.filter(t=>!String(t&&t.id||'').startsWith('seed_')):[];
+  }catch(e){return []}
 }
 function saveTestHistory(list){
   try{LS.ja_tests_history=JSON.stringify(list.slice(0,300))}catch(e){}
 }
 function getMistakesBank(){
-  try{return JSON.parse(LS.ja_mistakes_bank||'[]')}catch(e){return []}
+  try{
+    const list=JSON.parse(LS.ja_mistakes_bank||'[]');
+    return Array.isArray(list)?list.filter(m=>!String(m&&m.id||'').startsWith('seed_')):[];
+  }catch(e){return []}
 }
 function saveMistakesBank(list){
   try{LS.ja_mistakes_bank=JSON.stringify(list.slice(0,500))}catch(e){}
 }
 
-function seedJasurDataIfNeeded(){
-  const currentName=getStudentName();
-  if(currentName.toLowerCase()!=='jasur alijon')return;
-  const history=getTestHistory();
-  if(history.some(t=>(t.name||'').toLowerCase()==='jasur alijon'))return;
-
-  // 4 ta test: 80 ta savol, 28 to'g'ri, 52 noto'g'ri (Aynan rasmdagi ko'rsatkichlar)
-  const seedTests=[
-    {
-      id:'seed_1',
-      name:'Jasur Alijon',
-      section:'Nahv',
-      topic:'Kalima va uning turlari',
-      good:6,
-      total:20,
-      score:60,
-      percent:30,
-      seconds:145,
-      mistakesCount:14,
-      createdAt:new Date(Date.now()-3600000*5).toISOString()
-    },
-    {
-      id:'seed_2',
-      name:'Jasur Alijon',
-      section:'Nahv',
-      topic:'Bino va mabniy',
-      good:7,
-      total:20,
-      score:70,
-      percent:35,
-      seconds:160,
-      mistakesCount:13,
-      createdAt:new Date(Date.now()-3600000*3).toISOString()
-    },
-    {
-      id:'seed_3',
-      name:'Jasur Alijon',
-      section:'Manhaj',
-      topic:'Manhaj 1B',
-      good:8,
-      total:20,
-      score:80,
-      percent:40,
-      seconds:120,
-      mistakesCount:12,
-      createdAt:new Date(Date.now()-3600000*2).toISOString()
-    },
-    {
-      id:'seed_4',
-      name:'Jasur Alijon',
-      section:'Hikmatlar',
-      topic:'Hikmatlar testi',
-      good:7,
-      total:20,
-      score:70,
-      percent:35,
-      seconds:110,
-      mistakesCount:13,
-      createdAt:new Date(Date.now()-3600000*1).toISOString()
-    }
-  ];
-  saveTestHistory(seedTests);
-
-  const seedMistakes=[];
-  if(Array.isArray(NAHV_QUESTIONS)&&NAHV_QUESTIONS.length>=10){
-    NAHV_QUESTIONS.slice(0,10).forEach((q,idx)=>{
-      seedMistakes.push({
-        id:'seed_m_nahv_'+idx,
-        userName:'Jasur Alijon',
-        section:'Nahv',
-        topic:q.topic||'Kalima va uning turlari',
-        prompt:q.q,
-        ar_prompt:false,
-        options:q.options,
-        answer:q.answer,
-        correctAnswerText:q.options[q.answer],
-        explanation:q.explanation||'',
-        wrongCount:1,
-        createdAt:new Date(Date.now()-3600000*4+idx*60000).toISOString(),
-        resolved:false
-      });
-    });
-  }
-  if(Array.isArray(HIKMAT_DATA)&&HIKMAT_DATA.length>=5){
-    HIKMAT_DATA.slice(0,5).forEach((h,idx)=>{
-      seedMistakes.push({
-        id:'seed_m_hikmat_'+idx,
-        userName:'Jasur Alijon',
-        section:'Hikmatlar',
-        topic:'Hikmatlar yodlash',
-        prompt:h.ar,
-        ar_prompt:true,
-        options:[h.uz,'Ilm olish farzdir','Sabr — muvaffaqiyat kaliti','Vaqt qadriga yeting'],
-        answer:0,
-        correctAnswerText:h.uz,
-        explanation:'Hikmat tarjimasi: '+h.uz,
-        wrongCount:1,
-        createdAt:new Date(Date.now()-3600000*2+idx*60000).toISOString(),
-        resolved:false
-      });
-    });
-  }
-  if(seedMistakes.length>0){
-    saveMistakesBank(seedMistakes);
-  }
-}
-
 function getAllTestsForCurrentUser(){
-  seedJasurDataIfNeeded();
   const currentName=getStudentName().toLowerCase();
   let history=getTestHistory().filter(x=>(x.name||'').toLowerCase()===currentName);
 

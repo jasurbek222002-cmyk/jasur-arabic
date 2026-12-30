@@ -1,6 +1,6 @@
 {
-  "version": "4.1.2",
+  "version": "4.1.3",
   "cache": "jasur-arabic-v5",
   "updatedAt": "2026-12-30",
-  "notes": "Bosh sahifadagi takroriy «Matnlarni o‘zlashtirish» kartasi olib tashlandi."
+  "notes": "Shaxsiy natijalarim bo‘limidan avtomatik soxta (demo) ma’lumotlar olib tashlandi."
 }

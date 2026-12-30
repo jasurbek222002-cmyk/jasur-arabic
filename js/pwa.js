@@ -5,7 +5,7 @@
   const DISMISS_KEY = 'ja_install_dismissed_at';
   const DISMISS_TTL_MS = 1000 * 60 * 60 * 24 * 3; // 3 kun
   const VERSION_KEY = 'ja_app_version';
-  const CURRENT_VERSION = (window.JA_CONFIG && window.JA_CONFIG.version) || '4.1.2';
+  const CURRENT_VERSION = (window.JA_CONFIG && window.JA_CONFIG.version) || '4.1.3';
   let deferredPrompt = null;
   let swReg = null;
   let waitingWorker = null;
