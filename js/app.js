@@ -232,7 +232,7 @@ if(++A.pos==A.qs.length){
   const d=DBL(),k=A.name.toLowerCase(),r=d[k]||{name:A.name,good:0,total:0,ms:0,tests:0};
   r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[k]=r;LS.ja_res=JSON.stringify(d);
   if(typeof recordTestAttempt==='function'){
-    recordTestAttempt({section:'Manhaj',topic:label(A.book),good:A.good,total:A.qs.length,score:A.good*10,seconds:Math.round(A.ms/1000),mistakes:A.miss||[]});
+    recordTestAttempt({section:'Manhaj',topic:label(A.book),good:A.good,total:A.qs.length,score:A.good*10,seconds:Math.round(A.ms/1000)});
   }
 }
 return{ok,correct:c}}
@@ -894,8 +894,7 @@ recordTestAttempt({
   good:r.good,
   total:r.items.length,
   score:r.good*10,
-  seconds,
-  mistakes:r.miss.map(q=>({section:'Nahv',topic:q.topic||r.topic,prompt:q.q,ar_prompt:false,options:q.options,answer:q.answer,explanation:q.explanation||''}))
+  seconds
 });
 V(`<div class="res"><small>Nahv Tatbiqiy · Natijangiz</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><p class="ja-save-note">${savedOnline?'Natija shaxsiy hisobingizga saqlandi.':'Natija ushbu qurilmada shaxsiy saqlandi.'}</p><button class="go" onclick="startNahvTest('all')">Qayta test ishlash</button><button class="go ja-btn-secondary" onclick="openNahv()">Mavzular ro‘yxati</button><button class="go ja-btn-navy" style="margin-top:8px" onclick="openMyResults()">Shaxsiy natijalarim ↗</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span>${esc(q.q)}</span></div>`).join(''):''}`)}
 async function openMyNahvResults(){openMyResults()}
@@ -924,8 +923,7 @@ recordTestAttempt({
   good:r.good,
   total:r.items.length,
   score:r.good*10,
-  seconds:0,
-  mistakes:r.miss.map(q=>({section:'Hikmatlar',topic:'Hikmatlar',prompt:q.prompt,ar_prompt:true,options:q.options,answer:q.options.indexOf(q.correct),correctAnswerText:q.correct}))
+  seconds:0
 });
 V(`<div class="res"><small>Hikmatlarni yodlash testi</small><b>${r.good*10} ball</b>${r.good} / ${r.items.length} to‘g‘ri javob</div><button class="go" onclick="runHikmatQuiz('mix')">Yana test ishlash</button><button class="go ja-btn-secondary" onclick="openHikmatlar()">Hikmatlarga qaytish</button><button class="go ja-btn-navy" style="margin-top:8px" onclick="openMyResults()">Shaxsiy natijalarim ↗</button>${r.miss.length?'<h2 style="margin-top:20px">Takrorlash uchun</h2>'+r.miss.map(q=>`<div class="miss"><span class="ar">${esc(q.prompt)}</span><span>${esc(q.correct)}</span></div>`).join(''):''}`)}}
 function setup(b){
