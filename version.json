@@ -1,6 +1,6 @@
 {
-  "version": "4.0.0",
-  "cache": "jasur-arabic-v4",
-  "updatedAt": "2026-12-29",
-  "notes": "Yangi islomiy dizayn, logo va ochilish ekrani, tungi rejim kontrast tuzatishlari, tezkor Yangilash tugmasi va Hikmatlar ulashish yangilandi."
+  "version": "4.1.0",
+  "cache": "jasur-arabic-v5",
+  "updatedAt": "2026-12-30",
+  "notes": "Hikmatlar ulashish xabari (arabcha matn, o‘zbekcha tarjima, Telegram kanal va ilova havolasi bilan) hamda yangi logo va oq fonli havola rasmi yangilandi."
 }
