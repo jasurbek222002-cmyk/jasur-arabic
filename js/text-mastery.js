@@ -29,7 +29,7 @@
   function back(){home()}
   function homeCard(){
     const grid=document.querySelector('.feature-grid');
-    if(!grid||grid.querySelector('.jtm-home-card'))return;
+    if(!grid||grid.querySelector('.jtm-home-card, .ja-feature-text, [onclick="openTextMastery()"]'))return;
     grid.insertAdjacentHTML('beforeend',`<button class="jtm-home-card" onclick="openTextMastery()"><span class="jtm-home-icon">ن</span><span class="jtm-home-copy"><b>Matnlarni o‘zlashtirish</b><small>Jumla qoliplarini mashq qiling va mustaqil matn yozing.</small></span><span class="jtm-arrow">↗</span></button>`);
   }
   const oldHome=home;

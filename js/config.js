@@ -9,7 +9,7 @@
  *    barcha natijalar qurilmaning o'zida (localStorage) xavfsiz saqlanadi.
  */
 window.JA_CONFIG = {
-  version: '4.1.1',
+  version: '4.1.2',
   appUrl: 'https://jasurbek222002-cmyk.github.io/jasur-arabic',
   plannedDomain: 'https://jasurarabic.uz',
   telegramUrl: 'https://t.me/jasur_arabic',
