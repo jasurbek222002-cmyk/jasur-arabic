@@ -1,6 +1,6 @@
 {
-  "version": "4.1.3",
-  "cache": "jasur-arabic-v5",
-  "updatedAt": "2026-12-30",
-  "notes": "Shaxsiy natijalarim bo‘limidan avtomatik soxta (demo) ma’lumotlar olib tashlandi."
+  "version": "4.2.0",
+  "cache": "jasur-arabic-v6",
+  "updatedAt": "2026-12-31",
+  "notes": "Umumiy talabalar reytingi (haftalik, oylik, umumiy) qo‘shildi."
 }

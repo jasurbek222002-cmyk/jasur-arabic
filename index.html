@@ -16,18 +16,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jasur Arabic — Arab tili ta’lim platformasi">
   <meta property="og:description" content="Mufrodat, Nahv, Hikmatlar va Matnni o‘zlashtirish — tez, qulay va bepul ta’lim platformasi.">
-  <meta property="og:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=5">
+  <meta property="og:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=6">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=5">
+  <meta name="twitter:image" content="https://jasurbek222002-cmyk.github.io/jasur-arabic/icons/og-preview.jpg?v=6">
 
   <!-- Ikonkalar va PWA manifest -->
-  <link rel="manifest" href="./manifest.webmanifest?v=5">
-  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png?v=5">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="./manifest.webmanifest?v=6">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=6">
 
   <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,10 +35,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stillar (asl tartibda + v4 yagona dizayn va tungi rejim tuzatishlari) -->
-  <link rel="stylesheet" href="./css/styles.css?v=5">
-  <link rel="stylesheet" href="./css/overrides.css?v=5">
-  <link rel="stylesheet" href="./css/pwa.css?v=5">
-  <link rel="stylesheet" href="./css/theme-v4.css?v=5">
+  <link rel="stylesheet" href="./css/styles.css?v=6">
+  <link rel="stylesheet" href="./css/overrides.css?v=6">
+  <link rel="stylesheet" href="./css/pwa.css?v=6">
+  <link rel="stylesheet" href="./css/theme-v4.css?v=6">
+  <link rel="stylesheet" href="./css/leaderboard.css?v=6">
 </head>
 <body>
   <!-- Ochilish ekrani (Splash screen) -->
@@ -47,7 +48,7 @@
     <div class="ja-splash-overlay"></div>
     <div class="ja-splash-inner">
       <div class="ja-splash-emblem">
-        <img src="./icons/icon-192.png?v=5" alt="" width="144" height="144">
+        <img src="./icons/icon-192.png?v=6" alt="" width="144" height="144">
       </div>
       <div class="ja-splash-title">Jasur Arabic</div>
       <div class="ja-splash-divider"><span></span><i></i><span></span></div>
@@ -60,7 +61,7 @@
     <header class="ja-header">
       <button type="button" class="ja-brand" onclick="home()" aria-label="Jasur Arabic bosh sahifa">
         <span class="ja-brand-icon">
-          <img src="./icons/icon-192.png?v=5" alt="Jasur Arabic" width="44" height="44">
+          <img src="./icons/icon-192.png?v=6" alt="Jasur Arabic" width="44" height="44">
         </span>
         <span class="ja-brand-copy">
           <b>Jasur Arabic</b>
@@ -148,8 +149,8 @@
   </main>
 
   <!-- Ma'lumotlar va sozlamalar -->
-  <script src="./js/nahv-data.js?v=5"></script>
-  <script src="./js/config.js?v=5"></script>
+  <script src="./js/nahv-data.js?v=6"></script>
+  <script src="./js/config.js?v=6"></script>
   <script>
     /* Supabase faqat config.js da URL kiritilganda yuklanadi — sayt tez va oflayn ochiladi */
     if (window.JA_CONFIG && window.JA_CONFIG.url && window.JA_CONFIG.key) {
@@ -157,10 +158,11 @@
     }
   </script>
   <!-- Asosiy platforma -->
-  <script src="./js/app.js?v=5"></script>
-  <script src="./js/text-mastery.js?v=5"></script>
-  <script src="./js/effects.js?v=5"></script>
-  <script src="./js/pwa.js?v=5"></script>
+  <script src="./js/app.js?v=6"></script>
+  <script src="./js/leaderboard.js?v=6"></script>
+  <script src="./js/text-mastery.js?v=6"></script>
+  <script src="./js/effects.js?v=6"></script>
+  <script src="./js/pwa.js?v=6"></script>
   <script>
     /* Ochilish ekranini silliq yashirish (foydalanuvchi natijalari va sahifa tezligiga zarar yetkazmaydi) */
     (function () {

@@ -5,7 +5,7 @@
   const DISMISS_KEY = 'ja_install_dismissed_at';
   const DISMISS_TTL_MS = 1000 * 60 * 60 * 24 * 3; // 3 kun
   const VERSION_KEY = 'ja_app_version';
-  const CURRENT_VERSION = (window.JA_CONFIG && window.JA_CONFIG.version) || '4.1.3';
+  const CURRENT_VERSION = (window.JA_CONFIG && window.JA_CONFIG.version) || '4.2.0';
   let deferredPrompt = null;
   let swReg = null;
   let waitingWorker = null;
@@ -181,7 +181,7 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', 'Ilovani o‘rnatish');
     bar.innerHTML = `
-      <img src="./icons/icon-192.png?v=5" alt="Jasur Arabic" width="40" height="40">
+      <img src="./icons/icon-192.png?v=6" alt="Jasur Arabic" width="40" height="40">
       <div class="ja-install-text">
         <b>Jasur Arabic ilovasi</b>
         <small>Bosh ekranga qo‘shing — tez va internetsiz ishlaydi</small>

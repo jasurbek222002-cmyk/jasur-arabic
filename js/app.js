@@ -897,7 +897,7 @@ nextQ=async()=>{await O.nextQ();if(TM&&TM.kind=='manhaj'){tmArm();tmSave()}};
 ask=()=>{O.ask();if(TM)tmSave()};
 finish=()=>{if(TM){tmRecord('game',good,Q.length,miss);tmStop()}O.finish()};
 result=r=>{if(TM){tmRecord('manhaj',r.good,r.total,[]);tmStop()}O.result(r)};
-localRpc=(f,p)=>{if(f=='finish_test'){if(A.pos<A.qs.length){A.pos=A.qs.length;const d=DBL(),key=A.name.toLowerCase(),r=d[key]||{name:A.name,good:0,total:0,ms:0,tests:0};A.ms+=Date.now()-TM.start-A.ms;r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[key]=r;LS.ja_res=JSON.stringify(d)}return 1}return O.localRpc(f,p)};
+localRpc=(f,p)=>{if(f=='finish_test'){if(A.pos<A.qs.length){A.pos=A.qs.length;const d=DBL(),key=A.name.toLowerCase(),r=d[key]||{name:A.name,good:0,total:0,ms:0,tests:0};A.ms+=Date.now()-TM.start-A.ms;r.good+=A.good;r.total+=A.pos;r.ms+=A.ms;r.tests++;r.books=[...new Set([...(r.books||[]),A.book])].sort();d[key]=r;LS.ja_res=JSON.stringify(d);if(typeof recordTestAttempt==='function'){recordTestAttempt({section:'Manhaj',topic:label(A.book),good:A.good,total:A.qs.length,score:A.good*10,seconds:Math.round(A.ms/1000)});}}return 1}return O.localRpc(f,p)};
 rpc=async(f,a)=>{const r=await O.rpc(f,a);if(f=='submit_answer'&&TM){TM.qend=0;tmSave()}return r};
 Object.assign(window, {
   setBottomNavVisible,

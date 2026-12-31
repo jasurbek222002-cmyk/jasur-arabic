@@ -1,28 +1,30 @@
-/* Jasur Arabic — Service Worker v5 (ishonchli yangilanish + tez oflayn kesh) */
-const CACHE_VERSION = 'jasur-arabic-v5';
+/* Jasur Arabic — Service Worker v6 (ishonchli yangilanish + tez oflayn kesh) */
+const CACHE_VERSION = 'jasur-arabic-v6';
 const CORE_CACHE = CACHE_VERSION + '-core';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=5",
-  "./css/styles.css?v=5",
-  "./css/overrides.css?v=5",
-  "./css/pwa.css?v=5",
-  "./css/theme-v4.css?v=5",
-  "./js/nahv-data.js?v=5",
-  "./js/config.js?v=5",
-  "./js/app.js?v=5",
-  "./js/text-mastery.js?v=5",
-  "./js/effects.js?v=5",
-  "./js/pwa.js?v=5",
-  "./icons/icon-192.png?v=5",
+  "./manifest.webmanifest?v=6",
+  "./css/styles.css?v=6",
+  "./css/overrides.css?v=6",
+  "./css/pwa.css?v=6",
+  "./css/theme-v4.css?v=6",
+  "./css/leaderboard.css?v=6",
+  "./js/nahv-data.js?v=6",
+  "./js/config.js?v=6",
+  "./js/app.js?v=6",
+  "./js/leaderboard.js?v=6",
+  "./js/text-mastery.js?v=6",
+  "./js/effects.js?v=6",
+  "./js/pwa.js?v=6",
+  "./icons/icon-192.png?v=6",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png?v=5",
-  "./icons/favicon-64.png?v=5",
+  "./icons/apple-touch-icon.png?v=6",
+  "./icons/favicon-64.png?v=6",
   "./assets/images/splash-bg.webp",
   "./assets/images/entry-bg.webp",
   "./assets/images/home-scene.webp",
